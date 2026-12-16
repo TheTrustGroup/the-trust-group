@@ -111,7 +111,7 @@ export default function AboutPage() {
         {/* Manifesto */}
         <section className="relative pt-[180px] pb-[120px] px-6 lg:px-16 max-w-[1100px] mx-auto">
           <p
-            className="ttg-reveal text-[10px] uppercase tracking-[0.18em] mb-10 flex items-center gap-4"
+            className="ttg-reveal text-[12px] uppercase tracking-[0.18em] mb-10 flex items-center gap-4"
             style={{
               fontFamily: "var(--ttg-font-sans)",
               color: "var(--ttg-muted)",
@@ -235,7 +235,7 @@ export default function AboutPage() {
         <section className="px-6 lg:px-16 pb-[120px] max-w-[1100px] mx-auto">
           <div className="flex items-center gap-5 mb-14">
             <span
-              className="text-[10px] uppercase tracking-[0.18em]"
+              className="text-[12px] uppercase tracking-[0.18em]"
               style={{
                 fontFamily: "var(--ttg-font-sans)",
                 color: "var(--ttg-muted)",
@@ -262,7 +262,7 @@ export default function AboutPage() {
                   aria-hidden
                 />
                 <span
-                  className="text-[11px] uppercase tracking-[0.12em] block mb-5"
+                  className="text-[12px] uppercase tracking-[0.12em] block mb-5"
                   style={{
                     fontFamily: "var(--ttg-font-sans)",
                     color: "var(--ttg-muted)",
@@ -335,7 +335,7 @@ export default function AboutPage() {
                     {cap.name}
                   </span>
                   <span
-                    className="text-[10px] uppercase tracking-[0.08em] shrink-0"
+                    className="text-[12px] uppercase tracking-[0.08em] shrink-0"
                     style={{
                       fontFamily: "var(--ttg-font-sans)",
                       color: "var(--ttg-muted)",
@@ -362,7 +362,7 @@ export default function AboutPage() {
           <section className="py-[120px] px-6 lg:px-16 max-w-[1100px] mx-auto">
             <div className="flex items-center gap-5 mb-14">
               <span
-                className="text-[10px] uppercase tracking-[0.18em]"
+                className="text-[12px] uppercase tracking-[0.18em]"
                 style={{
                   fontFamily: "var(--ttg-font-sans)",
                   color: "var(--ttg-muted)",
@@ -409,7 +409,7 @@ export default function AboutPage() {
                       {leader.name}
                     </h3>
                     <p
-                      className="text-[10px] uppercase tracking-[0.12em] mb-4"
+                      className="text-[12px] uppercase tracking-[0.12em] mb-4"
                       style={{
                         fontFamily: "var(--ttg-font-sans)",
                         color: "var(--ttg-muted)",
@@ -439,7 +439,7 @@ export default function AboutPage() {
         >
           <div className="flex items-center gap-5 mb-14">
             <span
-              className="text-[10px] uppercase tracking-[0.18em]"
+              className="text-[12px] uppercase tracking-[0.18em]"
               style={{
                 fontFamily: "var(--ttg-font-sans)",
                 color: "var(--ttg-muted)",
@@ -478,7 +478,7 @@ export default function AboutPage() {
               <div className="flex flex-col gap-3">
                 <div className="flex gap-3.5 items-start">
                   <span
-                    className="text-[10px] uppercase tracking-[0.1em] min-w-[80px] pt-0.5"
+                    className="text-[12px] uppercase tracking-[0.1em] min-w-[80px] pt-0.5"
                     style={{
                       fontFamily: "var(--ttg-font-sans)",
                       color: "var(--ttg-muted)",
@@ -499,7 +499,7 @@ export default function AboutPage() {
                 </div>
                 <div className="flex gap-3.5 items-start">
                   <span
-                    className="text-[10px] uppercase tracking-[0.1em] min-w-[80px] pt-0.5"
+                    className="text-[12px] uppercase tracking-[0.1em] min-w-[80px] pt-0.5"
                     style={{
                       fontFamily: "var(--ttg-font-sans)",
                       color: "var(--ttg-muted)",
@@ -519,7 +519,7 @@ export default function AboutPage() {
                 </div>
                 <div className="flex gap-3.5 items-start">
                   <span
-                    className="text-[10px] uppercase tracking-[0.1em] min-w-[80px] pt-0.5"
+                    className="text-[12px] uppercase tracking-[0.1em] min-w-[80px] pt-0.5"
                     style={{
                       fontFamily: "var(--ttg-font-sans)",
                       color: "var(--ttg-muted)",
@@ -541,7 +541,7 @@ export default function AboutPage() {
                 </div>
                 <div className="flex gap-3.5 items-start">
                   <span
-                    className="text-[10px] uppercase tracking-[0.1em] min-w-[80px] pt-0.5"
+                    className="text-[12px] uppercase tracking-[0.1em] min-w-[80px] pt-0.5"
                     style={{
                       fontFamily: "var(--ttg-font-sans)",
                       color: "var(--ttg-muted)",
@@ -576,7 +576,7 @@ export default function AboutPage() {
                   aria-hidden
                 />
                 <p
-                  className="text-[10px] uppercase tracking-[0.12em]"
+                  className="text-[12px] uppercase tracking-[0.12em]"
                   style={{
                     fontFamily: "var(--ttg-font-sans)",
                     color: "var(--ttg-muted)",

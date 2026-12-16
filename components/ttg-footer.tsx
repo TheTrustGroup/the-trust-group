@@ -5,14 +5,6 @@ import {
   Phone,
   MapPin,
   Clock,
-  Brain,
-  Code2,
-  Smartphone,
-  Globe,
-  Cloud,
-  Lightbulb,
-  Shield,
-  Cpu,
 } from "lucide-react";
 import { siteConfig } from "@/lib/cms-client";
 import { TrustMark } from "@/components/trust-mark";
@@ -31,29 +23,6 @@ const LEGAL_LINKS = [
   { label: "Security", href: "/security" },
 ] as const;
 
-const SERVICE_ICON_MAP: Record<
-  string,
-  React.ComponentType<React.SVGProps<SVGSVGElement>>
-> = {
-  "AI Solutions & Implementation": Brain,
-  "Custom Software Development": Code2,
-  "Mobile App Development": Smartphone,
-  "Web Development": Globe,
-  "Cloud Solutions": Cloud,
-  "Consulting & Strategy": Lightbulb,
-  "Secure & Defense-Adjacent Systems": Shield,
-  "Robotics & Edge AI": Cpu,
-};
-
-function ServiceIcon({ name }: { name: string }) {
-  const Icon = SERVICE_ICON_MAP[name] ?? Code2;
-  return (
-    <span className="svc-icon" aria-hidden>
-      <Icon className="text-[var(--ttg-muted-lt)]" width={14} height={14} strokeWidth={1.8} />
-    </span>
-  );
-}
-
 /**
  * TTG Footer — brand, quick links, services, contact. Requires app/ttg-design.css.
  */
@@ -68,16 +37,14 @@ export function TTGFooter() {
       <div className="ttg-footer__main">
         <div className="ttg-footer__brand">
           <Link href="/" prefetch className="ttg-footer__brand-logo" aria-label={`${company.name}, home`}>
-            <span className="ttg-footer__brand-icon" aria-hidden>
-              <TrustMark size={40} tone="gold-gradient" showCrosshair={false} showBrackets={false} />
-            </span>
+            <TrustMark size={40} tone="gold-gradient-deep" className="ttg-footer__brand-mark" />
             <span className="ttg-footer__brand-name">{company.name}</span>
           </Link>
           {company.tagline && (
             <p className="ttg-footer__tagline">{company.tagline}</p>
           )}
           <Link
-            href="/contact"
+            href="/trust-dynamics"
             prefetch
             className="mt-8 flex max-w-[280px] items-start gap-3 no-underline"
             aria-label="Trust Dynamics, our autonomous systems division. Briefings by request."
@@ -112,8 +79,7 @@ export function TTGFooter() {
           <h4 className="ttg-footer__col-title">Services</h4>
           <ul>
             {services.map((item) => (
-              <li key={item.href} className="with-icon">
-                <ServiceIcon name={item.name} />
+              <li key={item.href}>
                 <Link href={item.href} prefetch>{item.name}</Link>
               </li>
             ))}
@@ -170,8 +136,8 @@ export function TTGFooter() {
       <div className="ttg-footer__bottom">
         <div className="ttg-footer__bottom-inner">
           <p className="ttg-footer__copy">
-            © {currentYear} TTG Trust Dynamics. {company.name} is a brand of TTG
-            Trust Dynamics, a sole proprietorship registered in Ghana.
+            © {currentYear} The Trust Group Solutions, operated by TTG Trust
+            Dynamics (sole proprietorship, Ghana).
           </p>
           <nav className="ttg-footer__legal" aria-label="Legal links">
             {LEGAL_LINKS.map((item, i) => (

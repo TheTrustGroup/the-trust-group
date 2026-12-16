@@ -9,8 +9,8 @@
   --ttg-bg-white: #ffffff;
   --ttg-navy: #1a1f2e;
   --ttg-navy-dim: #2d3349;
-  --ttg-muted: #6b7080;
-  --ttg-muted-lt: #9ea3b0;
+  --ttg-muted: #5f6474;
+  --ttg-muted-lt: #858a97;
   --ttg-border: #e5e3df;
   --ttg-border-nav: #ebebeb;
   --ttg-font-serif: var(--font-ttg-cormorant), Georgia, "Times New Roman", serif;
@@ -20,9 +20,10 @@
   --ttg-pad-x: 64px;
 }
 
-@media (max-width: 1024px) {
+/* Matches the page sections (Tailwind px-6 below lg, px-16 from lg = 1024px). */
+@media (max-width: 1023px) {
   :root {
-    --ttg-pad-x: 40px;
+    --ttg-pad-x: 24px;
   }
 }
 
@@ -85,6 +86,10 @@
 }
 
 @media (max-width: 768px) {
+  .ttg-nav__mark {
+    width: 30px;
+    height: 30px;
+  }
   .ttg-nav__wordmark {
     font-size: 16px;
     letter-spacing: 0.16em;
@@ -264,7 +269,8 @@
   color: #fff;
 }
 
-@media (max-width: 768px) {
+/* Menu button below 1100px: under that width the centred links run into the logo. */
+@media (max-width: 1099px) {
   .ttg-nav__links {
     display: none;
   }
@@ -291,18 +297,22 @@
 }
 
 .ttg-footer__main {
+  /* Full width on the same left edge as every page section (--ttg-pad-x). */
   padding: 64px var(--ttg-pad-x) 48px;
-  max-width: var(--ttg-max-w);
-  margin: 0 auto;
   display: grid;
   grid-template-columns: 1.8fr 1fr 1.4fr 1.4fr;
   gap: 48px;
 }
 
+.ttg-footer__brand-mark {
+  display: block;
+  flex-shrink: 0;
+}
+
 .ttg-footer__brand-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
   margin-bottom: 12px;
 }
@@ -347,7 +357,7 @@
 }
 
 .ttg-footer__col-title {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -445,8 +455,6 @@
 }
 
 .ttg-footer__bottom-inner {
-  max-width: var(--ttg-max-w);
-  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -455,8 +463,9 @@
 }
 
 .ttg-footer__copy {
+  max-width: none;
   font-size: 12px;
-  color: var(--ttg-muted-lt);
+  color: var(--ttg-muted);
   letter-spacing: 0.02em;
 }
 
@@ -468,7 +477,7 @@
 
 .ttg-footer__legal a {
   font-size: 12px;
-  color: var(--ttg-muted-lt);
+  color: var(--ttg-muted);
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -545,6 +554,18 @@
   box-shadow: 0 4px 16px rgba(26, 31, 46, 0.2);
 }
 
+/* Gold pill for navy backgrounds (Trust Dynamics page) */
+.ttg-btn-pill.ttg-btn-pill--gold {
+  background: #c8a96e;
+  color: var(--ttg-navy);
+}
+
+.ttg-btn-pill.ttg-btn-pill--gold:hover {
+  background: #d4b67c;
+  color: var(--ttg-navy);
+  box-shadow: none;
+}
+
 /* Ticker fade on light background */
 .ttg-section .trust-ticker-wrap::before {
   background: linear-gradient(90deg, var(--ttg-bg-white), transparent);
@@ -568,7 +589,7 @@
   align-items: center;
   gap: 8px;
   font-family: var(--ttg-font-sans);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ttg-muted);
@@ -588,7 +609,7 @@
 .ttg-label {
   display: block;
   font-family: var(--ttg-font-sans);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ttg-muted);

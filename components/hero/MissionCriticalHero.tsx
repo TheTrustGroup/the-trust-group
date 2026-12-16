@@ -19,35 +19,6 @@ export function MissionCriticalHero() {
       style={{ background: "var(--ttg-bg)" }}
       aria-label="Introduction"
     >
-      {/* Background — soft radial orb + vignette only. No grid, no flicker
-          lines. Scan line kept for motion interest, gated by reduced-motion. */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div
-          className="ttg-hero-scanline absolute left-0 right-0 h-px z-[2]"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent, rgba(26,31,46,0.12), transparent)",
-          }}
-          aria-hidden
-        />
-        <div
-          className="ttg-hero-orb absolute w-[600px] h-[600px] rounded-full pointer-events-none top-1/2 right-[5%] -translate-y-1/2"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(26,31,46,0.03) 0%, transparent 70%)",
-          }}
-          aria-hidden
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 80% at 30% 50%, transparent 20%, var(--ttg-bg) 80%)",
-          }}
-          aria-hidden
-        />
-      </div>
-
       {/* Corner brackets — navy */}
       <div
         className="absolute w-6 h-6 border-t border-l border-[var(--ttg-navy)] left-6 lg:left-16"
@@ -73,38 +44,38 @@ export function MissionCriticalHero() {
       {/* Content */}
       <div className="relative z-10 flex flex-col justify-center max-w-[900px] pt-[130px] px-6 lg:pt-40 lg:px-16">
         <div
-          className="ttg-reveal flex items-center gap-3 mb-10"
+          className="ttg-reveal flex items-start gap-3 mb-10"
           style={{ animationDelay: "0s" }}
         >
           <div
-            className="w-1.5 h-1.5 rounded-full bg-[#4caf6e]"
+            className="mt-[6px] w-1.5 h-1.5 shrink-0 rounded-full bg-[#c8a96e]"
             style={{
-              boxShadow: "0 0 8px rgba(76,175,110,0.6)",
               animation: "trust-statusPulse 3s ease-in-out infinite",
             }}
           />
           <span
-            className="text-[10px] uppercase tracking-[0.14em]"
+            className="text-[12px] uppercase tracking-[0.14em]"
             style={{
               fontFamily: "var(--ttg-font-sans)",
               color: "var(--ttg-muted)",
             }}
           >
             Currently accepting{" "}
-            <span style={{ color: "rgba(76,175,110,0.9)" }}>select engagements</span> ·
-            Response within 24 hours
+            <span className="whitespace-nowrap" style={{ color: "var(--ttg-navy)" }}>select engagements</span>
+            <span className="hidden sm:inline"> · </span>
+            <span className="block sm:inline">Response within 24 hours</span>
           </span>
         </div>
 
         <h1
-          className="ttg-reveal ttg-serif text-[clamp(50px,6.5vw,88px)] leading-[0.96] tracking-[-0.025em] mb-9"
+          className="ttg-reveal ttg-serif text-[clamp(44px,6.5vw,88px)] leading-[0.96] tracking-[-0.025em] mb-9"
           style={{
             animationDelay: "0.1s",
             color: "var(--ttg-navy)",
           }}
         >
           <span className="block overflow-hidden">We build</span>
-          <span className="block overflow-hidden pl-[clamp(60px,8vw,140px)]">
+          <span className="block overflow-hidden whitespace-nowrap sm:pl-[clamp(60px,8vw,140px)]">
             mission-critical
           </span>
           <span className="block overflow-hidden">
@@ -113,7 +84,7 @@ export function MissionCriticalHero() {
         </h1>
 
         <p
-          className="ttg-reveal max-w-[520px] text-[15px] leading-[1.75] mb-12"
+          className="ttg-reveal max-w-[520px] text-[15px] leading-[1.75] mb-12 [text-wrap:balance]"
           style={{
             fontFamily: "var(--ttg-font-sans)",
             color: "var(--ttg-muted)",
@@ -125,18 +96,18 @@ export function MissionCriticalHero() {
         </p>
 
         <div
-          className="ttg-reveal flex items-center gap-8"
+          className="ttg-reveal flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8"
           style={{ animationDelay: "0.2s" }}
         >
           <Link
             href="/contact"
-            className="ttg-btn-pill"
+            className="ttg-btn-pill whitespace-nowrap"
           >
             Request a Private Briefing
           </Link>
           <Link
             href="/work"
-            className="ttg-hero-secondary-link text-[13px] uppercase tracking-[0.1em] no-underline transition-colors flex items-center gap-2"
+            className="ttg-hero-secondary-link whitespace-nowrap text-[13px] uppercase tracking-[0.1em] no-underline transition-colors flex items-center gap-2"
             style={{
               fontFamily: "var(--ttg-font-sans)",
             }}
@@ -156,7 +127,7 @@ export function MissionCriticalHero() {
         }}
       >
         <span
-          className="text-[9px] uppercase tracking-[0.14em] whitespace-nowrap md:mr-10 md:pr-10 md:border-r border-[var(--ttg-border)]"
+          className="text-[12px] uppercase tracking-[0.14em] whitespace-nowrap md:mr-10 md:pr-10 md:border-r border-[var(--ttg-border)]"
           style={{
             fontFamily: "var(--ttg-font-sans)",
             color: "var(--ttg-muted)",
@@ -172,10 +143,11 @@ export function MissionCriticalHero() {
             {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
               <div
                 key={i}
+                aria-hidden={i >= TICKER_ITEMS.length ? true : undefined}
                 className="flex items-center py-0 px-10 border-r border-[var(--ttg-border)] flex-shrink-0"
               >
                 <span
-                  className="text-[10px] tracking-[0.1em] uppercase leading-snug"
+                  className="text-[12px] tracking-[0.1em] uppercase leading-snug"
                   style={{
                     fontFamily: "var(--ttg-font-sans)",
                     color: "var(--ttg-navy)",

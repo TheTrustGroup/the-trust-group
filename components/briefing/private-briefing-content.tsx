@@ -144,7 +144,7 @@ export function PrivateBriefingContent() {
         />
         <div className="relative z-10">
           <p
-            className="ttg-reveal ttg-mono text-[10px] text-[var(--ttg-navy)] tracking-[0.18em] uppercase flex items-center gap-3 mb-8"
+            className="ttg-reveal ttg-mono text-[12px] text-[var(--ttg-navy)] tracking-[0.18em] uppercase flex items-center gap-3 mb-8"
             style={revealAt(0.1)}
           >
             <span
@@ -172,7 +172,7 @@ export function PrivateBriefingContent() {
             objectives, and tell you honestly whether we&apos;re the right fit.
           </p>
           <div className="ttg-reveal flex flex-col gap-5" style={revealAt(0.55)}>
-            <p className="ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.14em] uppercase">
+            <p className="ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.14em] uppercase">
               What to expect
             </p>
             {[
@@ -198,7 +198,7 @@ export function PrivateBriefingContent() {
               },
             ].map((item) => (
               <div key={item.num} className="flex gap-4">
-                <span className="ttg-mono text-[10px] text-[var(--ttg-navy)] tracking-[0.1em] pt-0.5 shrink-0">
+                <span className="ttg-mono text-[12px] text-[var(--ttg-navy)] tracking-[0.1em] pt-0.5 shrink-0">
                   {item.num}
                 </span>
                 <span className="text-[13px] text-[var(--ttg-muted)] leading-[1.6]">
@@ -217,7 +217,7 @@ export function PrivateBriefingContent() {
           aria-label="Contact information"
         >
           <div className="flex gap-4 items-center">
-            <span className="ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.1em] uppercase w-[60px] shrink-0">
+            <span className="ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.1em] uppercase w-[60px] shrink-0">
               Email
             </span>
             <a
@@ -228,7 +228,7 @@ export function PrivateBriefingContent() {
             </a>
           </div>
           <div className="flex gap-4 items-center">
-            <span className="ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.1em] uppercase w-[60px] shrink-0">
+            <span className="ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.1em] uppercase w-[60px] shrink-0">
               Phone
             </span>
             <a
@@ -239,7 +239,7 @@ export function PrivateBriefingContent() {
             </a>
           </div>
           <div className="flex gap-4 items-center">
-            <span className="ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.1em] uppercase w-[60px] shrink-0">
+            <span className="ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.1em] uppercase w-[60px] shrink-0">
               Location
             </span>
             <span className="text-[13px] text-[var(--ttg-muted)]">
@@ -247,7 +247,7 @@ export function PrivateBriefingContent() {
             </span>
           </div>
           <div className="flex gap-4 items-center">
-            <span className="ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.1em] uppercase w-[60px] shrink-0">
+            <span className="ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.1em] uppercase w-[60px] shrink-0">
               Hours
             </span>
             <span className="text-[13px] text-[var(--ttg-muted)]">
@@ -299,7 +299,7 @@ export function PrivateBriefingContent() {
                   <div>
                     <label
                       htmlFor="briefing-first-name"
-                      className="block ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
+                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
                     >
                       First Name <span className="text-[var(--ttg-navy)]">*</span>
                     </label>
@@ -316,7 +316,7 @@ export function PrivateBriefingContent() {
                   <div>
                     <label
                       htmlFor="briefing-last-name"
-                      className="block ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
+                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
                     >
                       Last Name <span className="text-[var(--ttg-navy)]">*</span>
                     </label>
@@ -335,7 +335,7 @@ export function PrivateBriefingContent() {
                   <div>
                     <label
                       htmlFor="briefing-email"
-                      className="block ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
+                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
                     >
                       Work Email <span className="text-[var(--ttg-navy)]">*</span>
                     </label>
@@ -352,7 +352,7 @@ export function PrivateBriefingContent() {
                   <div>
                     <label
                       htmlFor="briefing-phone"
-                      className="block ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
+                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
                     >
                       Phone
                     </label>
@@ -370,7 +370,7 @@ export function PrivateBriefingContent() {
                   <div>
                     <label
                       htmlFor="briefing-org"
-                      className="block ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
+                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
                     >
                       Organization <span className="text-[var(--ttg-navy)]">*</span>
                     </label>
@@ -387,7 +387,7 @@ export function PrivateBriefingContent() {
                   <div>
                     <label
                       htmlFor="briefing-role"
-                      className="block ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
+                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
                     >
                       Your Role <span className="text-[var(--ttg-navy)]">*</span>
                     </label>
@@ -405,7 +405,7 @@ export function PrivateBriefingContent() {
                 <div className="mb-6">
                   <label
                     htmlFor="briefing-service"
-                    className="block ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
+                    className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
                   >
                     Service Area <span className="text-[var(--ttg-navy)]">*</span>
                   </label>
@@ -435,7 +435,7 @@ export function PrivateBriefingContent() {
                   </div>
                 </div>
                 <div className="mb-6">
-                  <label className="block ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2">
+                  <label className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2">
                     Estimated Project Budget
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -444,7 +444,7 @@ export function PrivateBriefingContent() {
                         key={label}
                         type="button"
                         onClick={() => updateField("budget", label)}
-                        className={`ttg-mono text-[11px] tracking-[0.06em] uppercase py-2 px-4 border transition-colors rounded-none ${
+                        className={`ttg-mono text-[12px] tracking-[0.06em] uppercase py-2 px-4 border transition-colors rounded-none ${
                           formData.budget === label
                             ? "border-[var(--ttg-navy)] text-[var(--ttg-navy)] bg-[rgba(26,31,46,0.08)]"
                             : "border-[var(--ttg-border)] text-[var(--ttg-muted)] hover:border-[var(--ttg-navy-dim)] hover:text-[var(--ttg-navy)]"
@@ -458,7 +458,7 @@ export function PrivateBriefingContent() {
                 <div className="mb-6">
                   <label
                     htmlFor="briefing-overview"
-                    className="block ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
+                    className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
                   >
                     Project Overview <span className="text-[var(--ttg-navy)]">*</span>
                   </label>
@@ -487,7 +487,7 @@ export function PrivateBriefingContent() {
                   aria-label="Toggle NDA requirement"
                 >
                   <div
-                    className={`w-[18px] h-[18px] shrink-0 mt-0.5 border flex items-center justify-center text-[11px] font-bold transition-colors ${
+                    className={`w-[18px] h-[18px] shrink-0 mt-0.5 border flex items-center justify-center text-[12px] font-bold transition-colors ${
                       formData.requiresNda
                         ? "bg-[var(--ttg-navy)] border-[var(--ttg-navy)] text-white"
                         : "border-[var(--ttg-border)] bg-[var(--ttg-bg)]"
@@ -529,7 +529,7 @@ export function PrivateBriefingContent() {
                   aria-label="Accept privacy policy"
                 >
                   <div
-                    className={`w-[18px] h-[18px] shrink-0 mt-0.5 border flex items-center justify-center text-[11px] font-bold transition-colors ${
+                    className={`w-[18px] h-[18px] shrink-0 mt-0.5 border flex items-center justify-center text-[12px] font-bold transition-colors ${
                       formData.privacyAccepted
                         ? "bg-[var(--ttg-navy)] border-[var(--ttg-navy)] text-white"
                         : "border-[var(--ttg-border)] bg-[var(--ttg-bg)]"
@@ -575,7 +575,7 @@ export function PrivateBriefingContent() {
                   >
                     {isSubmitting ? "Sending…" : "Submit Briefing Request →"}
                   </button>
-                  <p className="ttg-mono text-[10px] text-[var(--ttg-muted)] tracking-[0.08em] max-w-[200px] text-right sm:text-right leading-[1.5]">
+                  <p className="ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.08em] max-w-[200px] text-right sm:text-right leading-[1.5]">
                     We respond to all submissions within 24 business hours.
                   </p>
                 </div>

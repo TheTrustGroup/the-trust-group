@@ -45,7 +45,7 @@ export function ArticleToc({ items, headingIds }: ArticleTocProps) {
         <li key={href}>
           <Link
             href={href}
-            className={`text-[11px] block py-1.5 pl-3 border-l-2 border-transparent tracking-[0.04em] no-underline transition-colors duration-200 leading-snug
+            className={`text-[12px] block py-1.5 pl-3 border-l-2 border-transparent tracking-[0.04em] no-underline transition-colors duration-200 leading-snug
               text-[var(--ttg-muted)] hover:text-[var(--ttg-navy)] hover:border-[var(--ttg-navy)]
               ${activeId === href.slice(1) ? "text-[var(--ttg-navy)] border-[var(--ttg-navy)]" : ""}`}
           >

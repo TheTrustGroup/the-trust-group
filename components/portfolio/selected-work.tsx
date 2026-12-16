@@ -63,7 +63,7 @@ function CaseStudyCard({ study }: { study: HomepageCaseStudy }) {
         </div>
         {study.industry && (
           <span
-            className="shrink-0 border px-2.5 py-1 text-[9px] uppercase tracking-[0.1em]"
+            className="shrink-0 border px-2.5 py-1 text-[12px] uppercase tracking-[0.1em]"
             style={{
               fontFamily: "var(--ttg-font-sans)",
               color: "var(--ttg-muted)",
@@ -112,7 +112,7 @@ export function SelectedWork() {
     >
       <TTGSectionHeading
         id="selected-work-heading"
-        title="Selected work"
+        title="Selected Work"
         description="Anonymous summaries only. Client identity, screenshots, and production URLs are not published."
         aside={
           <Link href="/work" className="ttg-text-link">
@@ -121,7 +121,7 @@ export function SelectedWork() {
         }
       />
 
-      <div className="ttg-cells grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={`ttg-cells grid-cols-1 sm:grid-cols-2 ${studies.length >= 3 ? "lg:grid-cols-3" : ""}`}>
         {studies.map((study) => (
           <CaseStudyCard key={study.id} study={study} />
         ))}

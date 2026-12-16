@@ -56,7 +56,7 @@ export function TTGNav() {
 
   React.useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth > 768) {
+      if (window.innerWidth > 1099) {
         setMobileOpen(false);
         forceUnlockScroll();
       }
@@ -78,7 +78,7 @@ export function TTGNav() {
         aria-label="Main navigation"
       >
         <Link href="/" className="ttg-nav__logo" aria-label="The Trust Group, home">
-          <TrustMark size={28} tone="gold-gradient-deep" showCrosshair={false} className="ttg-nav__mark" />
+          <TrustMark size={34} tone="gold-gradient-deep" className="ttg-nav__mark" />
           <span className="ttg-nav__wordmark">The Trust Group</span>
         </Link>
 

@@ -108,7 +108,7 @@ export default function SecurityPage() {
     >
       <div className="mx-auto max-w-[720px]">
         <p
-          className="mb-6 text-[10px] uppercase tracking-[0.18em]"
+          className="mb-6 text-[12px] uppercase tracking-[0.18em]"
           style={{ fontFamily: "var(--ttg-font-sans)", color: "var(--ttg-muted)" }}
         >
           Security

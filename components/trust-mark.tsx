@@ -7,7 +7,7 @@ import { useId } from "react";
  * Geometry:
  *   - Outer square rotated 45° → diamond frame (precision)
  *   - Inner square rotated 45° (low opacity) → depth
- *   - Four quadrant squares with descending opacity (0.9 / 0.55 / 0.55 / 0.25)
+ *   - Four quadrant squares with descending opacity (1 / 0.68 / 0.68 / 0.4, visibility pass Dec 2026)
  *     signifying AI & Engineering / Strategy / Defense / Scale
  *   - Central crosshair (precision point, optional)
  *   - Four corner registration brackets (engineering precision)
@@ -93,7 +93,7 @@ export function TrustMark({
         rx="2"
         fill="none"
         stroke={stroke}
-        strokeWidth="0.75"
+        strokeWidth="1.6"
         transform="rotate(45 30 30)"
       />
       <rect
@@ -104,15 +104,15 @@ export function TrustMark({
         rx="1"
         fill="none"
         stroke={stroke}
-        strokeWidth="0.5"
+        strokeWidth="1"
         transform="rotate(45 30 30)"
-        opacity="0.45"
+        opacity="0.75"
       />
 
-      <rect x="17" y="17" width="12" height="12" rx="0.5" fill={fill} opacity="0.9" />
-      <rect x="31" y="17" width="12" height="12" rx="0.5" fill={fill} opacity="0.55" />
-      <rect x="17" y="31" width="12" height="12" rx="0.5" fill={fill} opacity="0.55" />
-      <rect x="31" y="31" width="12" height="12" rx="0.5" fill={fill} opacity="0.25" />
+      <rect x="17" y="17" width="12" height="12" rx="0.5" fill={fill} opacity="1" />
+      <rect x="31" y="17" width="12" height="12" rx="0.5" fill={fill} opacity="0.68" />
+      <rect x="17" y="31" width="12" height="12" rx="0.5" fill={fill} opacity="0.68" />
+      <rect x="31" y="31" width="12" height="12" rx="0.5" fill={fill} opacity="0.4" />
 
       {showCrosshair && (
         <>
@@ -122,8 +122,8 @@ export function TrustMark({
             x2="30"
             y2="44"
             stroke={stroke}
-            strokeWidth="0.5"
-            opacity="0.3"
+            strokeWidth="0.9"
+            opacity="0.55"
           />
           <line
             x1="16"
@@ -131,8 +131,8 @@ export function TrustMark({
             x2="44"
             y2="30"
             stroke={stroke}
-            strokeWidth="0.5"
-            opacity="0.3"
+            strokeWidth="0.9"
+            opacity="0.55"
           />
         </>
       )}
@@ -142,28 +142,28 @@ export function TrustMark({
           <path
             d="M4 12 L4 4 L12 4"
             stroke={stroke}
-            strokeWidth="1"
+            strokeWidth="1.7"
             fill="none"
             strokeLinecap="round"
           />
           <path
             d="M48 4 L56 4 L56 12"
             stroke={stroke}
-            strokeWidth="1"
+            strokeWidth="1.7"
             fill="none"
             strokeLinecap="round"
           />
           <path
             d="M56 48 L56 56 L48 56"
             stroke={stroke}
-            strokeWidth="1"
+            strokeWidth="1.7"
             fill="none"
             strokeLinecap="round"
           />
           <path
             d="M12 56 L4 56 L4 48"
             stroke={stroke}
-            strokeWidth="1"
+            strokeWidth="1.7"
             fill="none"
             strokeLinecap="round"
           />

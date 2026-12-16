@@ -24,7 +24,7 @@ export function ServiceHero({
       aria-labelledby="service-hero-heading"
     >
       <p
-        className="mb-6 text-[10px] uppercase tracking-[0.18em]"
+        className="mb-6 text-[12px] uppercase tracking-[0.18em]"
         style={{
           fontFamily: "var(--ttg-font-sans)",
           color: "var(--ttg-muted)",

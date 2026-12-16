@@ -18,7 +18,7 @@ export function ContactCTA() {
       <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[720px]">
           <p
-            className="text-[10px] uppercase tracking-[0.18em] mb-6 flex items-center gap-4"
+            className="text-[12px] uppercase tracking-[0.18em] mb-6 flex items-center gap-4"
             style={{
               fontFamily: "var(--ttg-font-sans)",
               color: "var(--ttg-muted)",

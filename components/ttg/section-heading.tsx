@@ -45,7 +45,7 @@ export function TTGSectionHeading({
             eyebrow.toLowerCase() === title.toLowerCase()
           ) && (
             <p
-              className="text-[10px] uppercase tracking-[0.18em] mb-6 flex items-center gap-4"
+              className="text-[12px] uppercase tracking-[0.18em] mb-6 flex items-center gap-4"
               style={{
                 fontFamily: "var(--ttg-font-sans)",
                 color: "var(--ttg-muted)",

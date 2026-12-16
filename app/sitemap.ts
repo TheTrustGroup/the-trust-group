@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/work",
+    "/trust-dynamics",
     "/services",
     "/services/ai-solutions",
     "/services/custom-software",

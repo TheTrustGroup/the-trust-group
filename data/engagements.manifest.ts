@@ -94,7 +94,7 @@ export const ENGAGEMENT_MANIFEST: EngagementManifestEntry[] = [
     industry: "Retail commerce",
     title: "Brand storefront and staff operations",
     description:
-      "Customer-facing commerce and authenticated inventory / POS for a retail brand. Client identity and production URLs are not published.",
+      "Customer-facing commerce and authenticated inventory / POS for a retail brand, built for reliability when demand spikes. Client identity and production URLs are not published.",
     tags: ["Confidential", "Retail", "Web"],
     techStack: ["Next.js", "React", "TypeScript"],
     ndaCtaText: "Request Briefing Under NDA",
@@ -103,9 +103,9 @@ export const ENGAGEMENT_MANIFEST: EngagementManifestEntry[] = [
       client: "Retail brand (confidential)",
       industry: "Retail",
       challenge:
-        "Needed a premium public storefront and a separate staff workspace for inventory and POS.",
+        "Needed a premium public storefront and staff tooling for inventory and POS that stays dependable when demand spikes.",
       solution:
-        "Production commerce site plus an authenticated warehouse application on a shared web stack.",
+        "Production commerce site plus an authenticated warehouse application for inventory, POS, and operational workflows.",
       outcome:
         "Shipped and operated in production. Client identity and URLs withheld by agreement.",
     },
@@ -113,31 +113,6 @@ export const ENGAGEMENT_MANIFEST: EngagementManifestEntry[] = [
   {
     id: "02",
     index: "02",
-    category: ["web", "enterprise"],
-    size: "half",
-    disclosureStatus: "limited",
-    industry: "Commerce operations",
-    title: "Inventory and POS under demand spikes",
-    description:
-      "Staff tooling for inventory and point-of-sale built for reliability when traffic spikes. Client identity withheld.",
-    tags: ["Confidential", "Operations"],
-    techStack: ["Next.js", "React", "TypeScript"],
-    ndaCtaText: "Request Briefing Under NDA",
-    showOnHomepage: true,
-    homePreview: {
-      client: "Commerce operations (confidential)",
-      industry: "Operations",
-      challenge:
-        "Drop-style retail needed staff tooling for inventory and POS that stays dependable when demand spikes.",
-      solution:
-        "Authenticated warehouse application for inventory, POS, and operational workflows.",
-      outcome:
-        "In production for day-to-day operations. Details available under NDA.",
-    },
-  },
-  {
-    id: "03",
-    index: "03",
     category: ["transport"],
     size: "half",
     disclosureStatus: "limited",

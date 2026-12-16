@@ -231,7 +231,7 @@
   --gold-deep: #b8944a;
   --cream: #f5f3f0;
   --brand-white: #ffffff;
-  --brand-muted: #6b7080;
+  --brand-muted: #5f6474;
   --brand-border: #e5e3df;
 }
 
@@ -378,3 +378,7 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Typesetting: no orphaned last words in body copy; balanced headings. */
+main p, main li, main dd { text-wrap: pretty; }
+main h1, main h2, main h3 { text-wrap: balance; }

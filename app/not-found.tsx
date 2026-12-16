@@ -8,7 +8,7 @@ export default function NotFound() {
       aria-labelledby="not-found-heading"
     >
       <p
-        className="text-[10px] uppercase tracking-[0.18em] mb-6"
+        className="text-[12px] uppercase tracking-[0.18em] mb-6"
         style={{ fontFamily: "var(--ttg-font-sans)", color: "var(--ttg-muted)" }}
       >
         Error 404
@@ -24,16 +24,15 @@ export default function NotFound() {
         className="text-[15px] leading-[1.75] max-w-[520px] mb-12"
         style={{ fontFamily: "var(--ttg-font-sans)", color: "var(--ttg-muted)" }}
       >
-        The address may have changed, or the page has been retired. Everything
-        else is a click away.
+        The address may be wrong, or the page has been retired.
       </p>
-      <div className="flex flex-wrap items-center gap-8">
-        <Link href="/" className="ttg-btn-pill">
+      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
+        <Link href="/" className="ttg-btn-pill whitespace-nowrap">
           Return home
         </Link>
         <Link
           href="/contact"
-          className="text-[13px] uppercase tracking-[0.1em]"
+          className="whitespace-nowrap text-[13px] uppercase tracking-[0.1em] no-underline"
           style={{ fontFamily: "var(--ttg-font-sans)", color: "var(--ttg-navy)" }}
         >
           Request a Private Briefing →

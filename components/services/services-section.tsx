@@ -31,6 +31,11 @@ function capabilityLabel(service: Service): string | null {
   }
 }
 
+/** Capabilities delivered by a division link to the division, not the generic service page. */
+const DIVISION_CAPABILITIES: Record<string, { href: string; label: string }> = {
+  "robotics-edge-ai": { href: "/trust-dynamics", label: "Trust Dynamics" },
+};
+
 function pickServices(servicesToShow: Service[] | undefined, maxItems: number): Service[] {
   if (servicesToShow?.length) return servicesToShow.slice(0, maxItems);
   const featured = services.filter((s) => s.featured);
@@ -45,8 +50,9 @@ function ServiceCard({
   service: Service;
   headingLevel: "h2" | "h3";
 }) {
-  const label = capabilityLabel(service);
-  const href = service.href ?? `/services/${service.id}`;
+  const division = DIVISION_CAPABILITIES[service.id];
+  const label = division?.label ?? capabilityLabel(service);
+  const href = division?.href ?? service.href ?? `/services/${service.id}`;
   const Heading = headingLevel;
 
   return (
@@ -55,16 +61,16 @@ function ServiceCard({
       className="ttg-cell flex flex-col p-8 md:p-10 no-underline"
       aria-label={`${service.title}: view capability`}
     >
-      <div className="mb-8 flex items-start justify-between gap-4">
-        <Heading
-          className="ttg-serif text-[26px] leading-[1.1]"
-          style={{ color: "var(--ttg-navy)" }}
-        >
-          {service.title}
-        </Heading>
+      <div className="mb-8 flex flex-col items-start gap-4">
+        {/* Label row always takes the same height so titles line up across a row. */}
+        {!label && (
+          <span aria-hidden className="invisible border px-2.5 py-1 text-[12px] uppercase tracking-[0.1em]">
+            &nbsp;
+          </span>
+        )}
         {label && (
           <span
-            className="shrink-0 border px-2.5 py-1 text-[9px] uppercase tracking-[0.1em]"
+            className="border px-2.5 py-1 text-[12px] uppercase tracking-[0.1em]"
             style={{
               fontFamily: "var(--ttg-font-sans)",
               color: "var(--ttg-muted)",
@@ -74,6 +80,12 @@ function ServiceCard({
             {label}
           </span>
         )}
+        <Heading
+          className="ttg-serif text-[26px] leading-[1.1]"
+          style={{ color: "var(--ttg-navy)" }}
+        >
+          {service.title}
+        </Heading>
       </div>
 
       <p className="ttg-body mb-8">{service.description}</p>
@@ -126,7 +138,7 @@ export function ServicesSection({
 
       <div
         className={`ttg-cells grid-cols-1 sm:grid-cols-2 ${
-          lgColumns === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+          lgColumns === 4 ? "lg:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-3"
         }`}
       >
         {displayed.map((service) => (
@@ -144,7 +156,7 @@ export function ServicesSection({
           >
             <div>
               <p
-                className="mb-6 text-[10px] uppercase tracking-[0.18em]"
+                className="mb-6 text-[12px] uppercase tracking-[0.18em]"
                 style={{ fontFamily: "var(--ttg-font-sans)", color: "#c8a96e" }}
               >
                 Private briefing

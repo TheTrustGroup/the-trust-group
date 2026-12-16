@@ -68,7 +68,7 @@ export default function EnterpriseSoftwareArticlePage() {
         >
           <div className="mb-9 flex flex-wrap items-center gap-5">
             <span
-              className="ttg-mono text-[10px] tracking-[0.14em] uppercase border px-3 py-1"
+              className="ttg-mono text-[12px] tracking-[0.14em] uppercase border px-3 py-1"
               style={{
                 color: "var(--ttg-navy)",
                 borderColor: "rgba(26,31,46,0.2)",
@@ -76,11 +76,11 @@ export default function EnterpriseSoftwareArticlePage() {
             >
               Engineering Insights
             </span>
-            <span className="ttg-mono text-[10px] tracking-[0.1em] text-[var(--ttg-muted)]">
+            <span className="ttg-mono text-[12px] tracking-[0.1em] text-[var(--ttg-muted)]">
               February 2026
             </span>
-            <span className="ttg-mono text-[10px] text-[var(--ttg-muted)]">·</span>
-            <span className="ttg-mono text-[10px] tracking-[0.1em] text-[var(--ttg-muted)]">
+            <span className="ttg-mono text-[12px] text-[var(--ttg-muted)]">·</span>
+            <span className="ttg-mono text-[12px] tracking-[0.1em] text-[var(--ttg-muted)]">
               8 min read
             </span>
           </div>
@@ -164,19 +164,19 @@ export default function EnterpriseSoftwareArticlePage() {
                   <thead>
                     <tr>
                       <th
-                        className="border-b px-4 py-3 text-left text-[10px] uppercase tracking-[0.12em] text-[var(--ttg-muted)]"
+                        className="border-b px-4 py-3 text-left text-[12px] uppercase tracking-[0.12em] text-[var(--ttg-muted)]"
                         style={{ borderColor: "var(--ttg-border)" }}
                       >
                         Phase
                       </th>
                       <th
-                        className="border-b px-4 py-3 text-left text-[10px] uppercase tracking-[0.12em] text-[var(--ttg-muted)]"
+                        className="border-b px-4 py-3 text-left text-[12px] uppercase tracking-[0.12em] text-[var(--ttg-muted)]"
                         style={{ borderColor: "var(--ttg-border)" }}
                       >
                         Conventional
                       </th>
                       <th
-                        className="border-b px-4 py-3 text-left text-[10px] uppercase tracking-[0.12em] text-[var(--ttg-navy)]"
+                        className="border-b px-4 py-3 text-left text-[12px] uppercase tracking-[0.12em] text-[var(--ttg-navy)]"
                         style={{ borderColor: "var(--ttg-border)" }}
                       >
                         Trust Group
@@ -550,7 +550,7 @@ export default function EnterpriseSoftwareArticlePage() {
           <aside className="sticky top-[100px] hidden lg:block">
             <div className="mb-12">
               <div
-                className="mb-5 border-b pb-3 ttg-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
+                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
                 In This Article
@@ -560,7 +560,7 @@ export default function EnterpriseSoftwareArticlePage() {
 
             <div className="mb-12">
               <div
-                className="mb-5 border-b pb-3 ttg-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
+                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
                 By The Numbers
@@ -570,7 +570,7 @@ export default function EnterpriseSoftwareArticlePage() {
                   <span className="ttg-serif text-[28px] text-[var(--ttg-navy)]">
                     6–8<em className="font-style-normal text-[var(--ttg-navy)]">wk</em>
                   </span>
-                  <span className="ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
+                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
                     Small project delivery
                   </span>
                 </div>
@@ -578,7 +578,7 @@ export default function EnterpriseSoftwareArticlePage() {
                   <span className="ttg-serif text-[28px] text-[var(--ttg-navy)]">
                     Design-first
                   </span>
-                  <span className="ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
+                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
                     Rework designed out, not tested out
                   </span>
                 </div>
@@ -586,7 +586,7 @@ export default function EnterpriseSoftwareArticlePage() {
                   <span className="ttg-serif text-[28px] text-[var(--ttg-navy)]">
                     45<em className="font-style-normal text-[var(--ttg-navy)]">%</em>
                   </span>
-                  <span className="ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
+                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
                     Industry avg overrun (Standish)
                   </span>
                 </div>
@@ -594,7 +594,7 @@ export default function EnterpriseSoftwareArticlePage() {
                   <span className="ttg-serif text-[22px] leading-tight text-[var(--ttg-navy)]">
                     Verify
                   </span>
-                  <span className="ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
+                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
                     Live work listed on /work
                   </span>
                 </div>
@@ -603,7 +603,7 @@ export default function EnterpriseSoftwareArticlePage() {
 
             <div className="mb-12">
               <div
-                className="mb-5 border-b pb-3 ttg-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
+                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
                 Published By
@@ -627,7 +627,7 @@ export default function EnterpriseSoftwareArticlePage() {
 
             <div>
               <div
-                className="mb-5 border-b pb-3 ttg-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
+                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
                 Related Reading
@@ -637,7 +637,7 @@ export default function EnterpriseSoftwareArticlePage() {
                 className="block border-b py-3 no-underline"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
-                <span className="mb-1.5 block ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
+                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
                   Engineering
                 </span>
                 <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">
@@ -649,7 +649,7 @@ export default function EnterpriseSoftwareArticlePage() {
                 className="block border-b py-3 no-underline"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
-                <span className="mb-1.5 block ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
+                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
                   Capabilities
                 </span>
                 <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">
@@ -661,7 +661,7 @@ export default function EnterpriseSoftwareArticlePage() {
                 className="block py-3 no-underline"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
-                <span className="mb-1.5 block ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
+                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
                   Portfolio
                 </span>
                 <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">

@@ -1,3 +1,4 @@
+import type * as React from "react";
 import Link from "next/link";
 
 /**
@@ -18,22 +19,32 @@ const DOMAINS = [
   },
 ] as const;
 
-export function TrustDynamicsBand() {
+interface TrustDynamicsBandProps {
+  /** Render as the /trust-dynamics page: the lockup is the page h1 and a briefing button is shown. */
+  asPage?: boolean;
+}
+
+export function TrustDynamicsBand({ asPage = false }: TrustDynamicsBandProps = {}) {
+  const Heading = asPage ? "h1" : "h2";
+  const lockupHref = asPage ? undefined : "/trust-dynamics";
   return (
     <section
-      className="relative overflow-hidden px-6 py-20 md:py-[120px] lg:px-16"
+      className={`relative overflow-hidden px-6 lg:px-16 ${
+        asPage ? "pb-20 pt-36 md:pb-[120px] lg:pt-44" : "py-20 md:py-[120px]"
+      }`}
       style={{ background: "var(--ttg-navy)" }}
       aria-labelledby="trust-dynamics-heading"
     >
       <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <div>
           <p
-            className="mb-10 text-[10px] uppercase tracking-[0.18em]"
+            className="mb-10 text-[12px] uppercase tracking-[0.18em]"
             style={{ fontFamily: "var(--ttg-font-sans)", color: "#c8a96e" }}
           >
             A division of The Trust Group
           </p>
-          <h2 id="trust-dynamics-heading" className="m-0">
+          <Heading id="trust-dynamics-heading" className="m-0">
+            <MaybeLink href={lockupHref}>
             {/* Phones: compact master lockup (tagline aligned under the wordmark). */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -66,7 +77,8 @@ export function TrustDynamicsBand() {
                 Autonomy, Engineered
               </span>
             </span>
-          </h2>
+            </MaybeLink>
+          </Heading>
           <p
             className="mt-10 max-w-[440px] text-[15px] leading-[1.8]"
             style={{ fontFamily: "var(--ttg-font-sans)", color: "rgba(255,255,255,0.72)" }}
@@ -75,14 +87,20 @@ export function TrustDynamicsBand() {
             that is too remote, too large or too risky to do by hand, designed
             for the conditions they will actually face.
           </p>
-          <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-10">
-            <Link
-              href="/contact"
-              className="inline-block text-[12px] uppercase tracking-[0.1em] no-underline"
-              style={{ fontFamily: "var(--ttg-font-sans)", color: "#c8a96e" }}
-            >
-              Briefings by request <span aria-hidden>→</span>
-            </Link>
+          <div className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-10">
+            {asPage ? (
+              <Link href="/contact" className="ttg-btn-pill ttg-btn-pill--gold whitespace-nowrap">
+                Request a Private Briefing
+              </Link>
+            ) : (
+              <Link
+                href="/contact"
+                className="inline-block text-[12px] uppercase tracking-[0.1em] no-underline"
+                style={{ fontFamily: "var(--ttg-font-sans)", color: "#c8a96e" }}
+              >
+                Briefings by request <span aria-hidden>→</span>
+              </Link>
+            )}
             <Link
               href="/blog/physical-ai-explained"
               className="inline-block text-[12px] uppercase tracking-[0.1em] no-underline"
@@ -106,7 +124,7 @@ export function TrustDynamicsBand() {
               style={{ borderColor: "rgba(200,169,110,0.28)" }}
             >
               <span
-                className="block text-[11px] tracking-[0.18em]"
+                className="block text-[12px] tracking-[0.18em]"
                 style={{ fontFamily: "var(--ttg-font-sans)", color: "rgba(200,169,110,0.8)" }}
                 aria-hidden
               >
@@ -129,5 +147,14 @@ export function TrustDynamicsBand() {
         </div>
       </div>
     </section>
+  );
+}
+
+function MaybeLink({ href, children }: { href?: string; children: React.ReactNode }) {
+  if (!href) return <>{children}</>;
+  return (
+    <Link href={href} className="block no-underline" aria-label="Trust Dynamics: Autonomy, Engineered. About the division">
+      {children}
+    </Link>
   );
 }

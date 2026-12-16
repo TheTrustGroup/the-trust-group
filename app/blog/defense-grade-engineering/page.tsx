@@ -77,7 +77,7 @@ export default function DefenseGradeEngineeringArticlePage() {
           <div className="relative z-10 mx-auto max-w-[860px] pb-20">
             <div className="mb-9 flex flex-wrap items-center gap-4">
               <span
-                className="border px-3 py-1 ttg-mono text-[10px] uppercase tracking-[0.14em]"
+                className="border px-3 py-1 ttg-mono text-[12px] uppercase tracking-[0.14em]"
                 style={{
                   color: "var(--ttg-navy)",
                   borderColor: "rgba(26,31,46,0.2)",
@@ -86,7 +86,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                 Engineering Insights
               </span>
               <span
-                className="border px-3 py-1 ttg-mono text-[10px] uppercase tracking-[0.14em]"
+                className="border px-3 py-1 ttg-mono text-[12px] uppercase tracking-[0.14em]"
                 style={{
                   color: "rgba(255,110,110,0.8)",
                   borderColor: "rgba(255,80,80,0.3)",
@@ -95,11 +95,11 @@ export default function DefenseGradeEngineeringArticlePage() {
               >
                 Defense Technology
               </span>
-              <span className="ttg-mono text-[10px] tracking-[0.1em] text-[var(--ttg-muted)]">
+              <span className="ttg-mono text-[12px] tracking-[0.1em] text-[var(--ttg-muted)]">
                 February 2026
               </span>
-              <span className="ttg-mono text-[10px] text-[var(--ttg-muted)]">·</span>
-              <span className="ttg-mono text-[10px] tracking-[0.1em] text-[var(--ttg-muted)]">
+              <span className="ttg-mono text-[12px] text-[var(--ttg-muted)]">·</span>
+              <span className="ttg-mono text-[12px] tracking-[0.1em] text-[var(--ttg-muted)]">
                 {READ_TIME} min read
               </span>
             </div>
@@ -191,7 +191,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                   style={{ backgroundColor: "rgba(255,80,80,0.03)" }}
                 >
                   <p
-                    className="mb-4 border-b pb-3 ttg-mono text-[10px] uppercase tracking-[0.12em]"
+                    className="mb-4 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.12em]"
                     style={{
                       borderColor: "var(--ttg-border)",
                       color: "rgba(255,110,110,0.8)",
@@ -223,7 +223,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                   style={{ backgroundColor: "rgba(76,175,110,0.03)" }}
                 >
                   <p
-                    className="mb-4 border-b pb-3 ttg-mono text-[10px] uppercase tracking-[0.12em] text-[#4caf6e]"
+                    className="mb-4 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.12em] text-[#4caf6e]"
                     style={{ borderColor: "var(--ttg-border)" }}
                   >
                     Defense-Grade Approach
@@ -272,7 +272,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                   className="absolute left-0 top-0 bottom-0 w-0.5"
                   style={{ backgroundColor: "var(--ttg-navy)" }}
                 />
-                <span className="mb-2 block ttg-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ttg-navy)]">
+                <span className="mb-2 block ttg-mono text-[12px] uppercase tracking-[0.12em] text-[var(--ttg-navy)]">
                   Principle 01
                 </span>
                 <h4 className="ttg-serif mb-2.5 text-[18px] text-[var(--ttg-navy)]">
@@ -309,7 +309,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                   className="absolute left-0 top-0 bottom-0 w-0.5"
                   style={{ backgroundColor: "var(--ttg-navy)" }}
                 />
-                <span className="mb-2 block ttg-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ttg-navy)]">
+                <span className="mb-2 block ttg-mono text-[12px] uppercase tracking-[0.12em] text-[var(--ttg-navy)]">
                   Principle 02
                 </span>
                 <h4 className="ttg-serif mb-2.5 text-[18px] text-[var(--ttg-navy)]">
@@ -347,7 +347,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                   className="absolute left-0 top-0 bottom-0 w-0.5"
                   style={{ backgroundColor: "var(--ttg-navy)" }}
                 />
-                <span className="mb-2 block ttg-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ttg-navy)]">
+                <span className="mb-2 block ttg-mono text-[12px] uppercase tracking-[0.12em] text-[var(--ttg-navy)]">
                   Principle 03
                 </span>
                 <h4 className="ttg-serif mb-2.5 text-[18px] text-[var(--ttg-navy)]">
@@ -514,7 +514,7 @@ export default function DefenseGradeEngineeringArticlePage() {
           <aside className="sticky top-[100px] hidden lg:block">
             <div className="mb-12">
               <div
-                className="mb-5 border-b pb-3 ttg-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
+                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
                 In This Article
@@ -524,7 +524,7 @@ export default function DefenseGradeEngineeringArticlePage() {
 
             <div className="mb-12">
               <div
-                className="mb-5 border-b pb-3 ttg-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
+                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
                 The Stakes
@@ -537,7 +537,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                   <span className="ttg-serif text-[28px] text-[var(--ttg-navy)]">
                     $370<em className="font-style-normal text-[var(--ttg-navy)]">M</em>
                   </span>
-                  <span className="ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
+                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
                     Ariane 5 loss: one software error
                   </span>
                 </div>
@@ -548,7 +548,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                   <span className="ttg-serif text-[28px] text-[var(--ttg-navy)]">
                     Design-first
                   </span>
-                  <span className="ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
+                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
                     Rework designed out, not tested out
                   </span>
                 </div>
@@ -556,7 +556,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                   <span className="ttg-serif text-[22px] leading-tight text-[var(--ttg-navy)]">
                     Ops-first
                   </span>
-                  <span className="ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
+                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
                     Design for operability, not launch-day heroics
                   </span>
                 </div>
@@ -565,7 +565,7 @@ export default function DefenseGradeEngineeringArticlePage() {
 
             <div>
               <div
-                className="mb-5 border-b pb-3 ttg-mono text-[9px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
+                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
                 Related Reading
@@ -575,7 +575,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                 className="block border-b py-3 no-underline"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
-                <span className="mb-1.5 block ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
+                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
                   Engineering
                 </span>
                 <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">
@@ -587,7 +587,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                 className="block border-b py-3 no-underline"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
-                <span className="mb-1.5 block ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
+                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
                   Capability
                 </span>
                 <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">
@@ -599,7 +599,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                 className="block py-3 no-underline"
                 style={{ borderColor: "var(--ttg-border)" }}
               >
-                <span className="mb-1.5 block ttg-mono text-[9px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
+                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
                   Portfolio
                 </span>
                 <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">

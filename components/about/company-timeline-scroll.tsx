@@ -50,7 +50,7 @@ export function CompanyTimelineScroll() {
     <section className="px-6 lg:px-16 pb-[120px] max-w-[1100px] mx-auto ttg-section">
       <div className="flex items-center gap-5 mb-14">
         <span
-          className="text-[10px] uppercase tracking-[0.18em]"
+          className="text-[12px] uppercase tracking-[0.18em]"
           style={{
             fontFamily: "var(--ttg-font-sans)",
             color: "var(--ttg-muted)",
@@ -82,7 +82,7 @@ export function CompanyTimelineScroll() {
               aria-hidden
             />
             <p
-              className="text-[10px] uppercase tracking-[0.14em] mb-2.5"
+              className="text-[12px] uppercase tracking-[0.14em] mb-2.5"
               style={{
                 fontFamily: "var(--ttg-font-sans)",
                 color: "var(--ttg-muted)",
