@@ -136,8 +136,10 @@ export function TTGFooter() {
       <div className="ttg-footer__bottom">
         <div className="ttg-footer__bottom-inner">
           <p className="ttg-footer__copy">
-            © {currentYear} The Trust Group Solutions, operated by TTG Trust
-            Dynamics (sole proprietorship, Ghana).
+            © {currentYear} The Trust Group Solutions. All rights reserved.
+            <br />
+            The Trust Group Solutions is a trading name of TTG Trust Dynamics,
+            registered in Ghana.
           </p>
           <nav className="ttg-footer__legal" aria-label="Legal links">
             {LEGAL_LINKS.map((item, i) => (
