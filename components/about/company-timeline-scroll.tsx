@@ -47,7 +47,7 @@ export function CompanyTimelineScroll() {
   }, []);
 
   return (
-    <section className="px-6 lg:px-16 pb-[120px] max-w-[1100px] mx-auto ttg-section">
+    <section className="px-6 lg:px-16 pb-[120px] max-w-[1100px] ttg-section">
       <div className="flex items-center gap-5 mb-14">
         <span
           className="text-[12px] uppercase tracking-[0.18em]"

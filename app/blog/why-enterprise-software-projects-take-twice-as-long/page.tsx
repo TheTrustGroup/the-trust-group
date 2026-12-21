@@ -2,18 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getBlogPost } from "@/lib/cms";
 import { generateArticle, generateBreadcrumbs } from "@/lib/seo";
-import { ArticleToc, type TocItem } from "@/components/blog";
+import { getBlogPosts } from "@/lib/cms";
+import {
+  ArticleHeader,
+  ArticleBody,
+  MoreFromInsights,
+  categoryName,
+  formatArticleDate,
+} from "@/components/blog/article-shell";
 
-const TOC_ITEMS: TocItem[] = [
-  { href: "#where-time-goes", label: "Where Time Actually Goes" },
-  { href: "#architecture-first", label: "The Architecture-First Method" },
-  { href: "#dedicated-teams", label: "Dedicated Teams" },
-  { href: "#results", label: "What This Means in Practice" },
-  { href: "#questions", label: "Questions to Ask Your Vendor" },
-  { href: "#mission-critical", label: "Mission-Critical Systems" },
-];
-
-const HEADING_IDS = TOC_ITEMS.map((i) => i.href.slice(1));
 
 export const metadata: Metadata = {
   title: "Why Enterprise Software Projects Take Twice as Long as They Should | The Trust Group",
@@ -39,6 +36,10 @@ export default function EnterpriseSoftwareArticlePage() {
         url: "/blog/why-enterprise-software-projects-take-twice-as-long",
       })
     : null;
+  const MORE = getBlogPosts()
+    .posts.filter((p) => p.slug !== "why-enterprise-software-projects-take-twice-as-long")
+    .slice(0, 3)
+    .map((p) => ({ slug: p.slug, title: p.title, category: p.category }));
   const breadcrumbs = generateBreadcrumbs([
     { name: "Home", url: "/" },
     { name: "Insights", url: "/blog" },
@@ -60,54 +61,32 @@ export default function EnterpriseSoftwareArticlePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
-      <div className="ttg-section min-h-screen bg-[var(--ttg-bg)] text-[var(--ttg-navy)]">
-        {/* Article hero */}
-        <header
-          className="mx-auto max-w-[900px] border-b px-6 pt-24 pb-20 lg:px-16 lg:pt-40 lg:pb-20"
-          style={{ borderColor: "var(--ttg-border)" }}
-        >
-          <div className="mb-9 flex flex-wrap items-center gap-5">
-            <span
-              className="ttg-mono text-[12px] tracking-[0.14em] uppercase border px-3 py-1"
-              style={{
-                color: "var(--ttg-navy)",
-                borderColor: "rgba(26,31,46,0.2)",
-              }}
-            >
-              Engineering Insights
-            </span>
-            <span className="ttg-mono text-[12px] tracking-[0.1em] text-[var(--ttg-muted)]">
-              February 2026
-            </span>
-            <span className="ttg-mono text-[12px] text-[var(--ttg-muted)]">·</span>
-            <span className="ttg-mono text-[12px] tracking-[0.1em] text-[var(--ttg-muted)]">
-              8 min read
-            </span>
-          </div>
-          <h1 className="ttg-serif mb-7 text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.05] tracking-[-0.02em]">
-            Why Enterprise Software Projects
-            <br />
-            Take Twice as Long as They Should —
-            <br />
-            <em className="text-[var(--ttg-navy)]">And How We Fixed It.</em>
-          </h1>
-          <p
-            className="max-w-[680px] border-l-2 pl-6 text-[17px] leading-[1.7]"
-            style={{
-              color: "var(--ttg-muted)",
-              borderColor: "var(--ttg-navy)",
-            }}
-          >
-            Software delays are almost never caused by the complexity of the problem. They&apos;re
+      <div className="min-h-screen" style={{ background: "var(--ttg-bg)", color: "var(--ttg-navy)" }}>
+        <ArticleHeader
+          eyebrow={categoryName(post?.category ?? "business")}
+          title={
+            <>
+              Why Enterprise Software Projects Take Twice as Long as They Should —{" "}
+              <em>And How We Fixed It.</em>
+            </>
+          }
+          lede={
+            <>
+              Software delays are almost never caused by the complexity of the problem. They&apos;re
             caused by the process used to solve it. Here&apos;s what we changed, and why it removes most of the
             delay the industry treats as normal.
-          </p>
-        </header>
+            </>
+          }
+          meta={[
+            "The Trust Group",
+            post ? formatArticleDate(post.publishedAt) : "",
+            `${post?.readTime ?? 8} min read`,
+          ]}
+        />
 
-        {/* Two-column layout: body + sidebar */}
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 items-start gap-0 px-6 py-20 lg:grid-cols-[1fr_280px] lg:gap-20 lg:px-16 lg:pb-32">
-          <article className="max-w-[680px]">
-            <div className="space-y-7 text-base leading-[1.85]" style={{ color: "var(--ttg-muted)" }}>
+        <ArticleBody>
+          <article>
+            <div className="space-y-7 text-[17px] leading-[1.8]" style={{ color: "var(--ttg-muted)" }}>
               <p>
                 The Standish Group has been tracking software project outcomes for over two decades.
                 Their findings have remained stubbornly consistent: the average enterprise software
@@ -198,7 +177,7 @@ export default function EnterpriseSoftwareArticlePage() {
                         1–2 wks (shallow)
                       </td>
                       <td
-                        className="border-b px-4 py-3.5 text-[12px] text-[#4caf6e]"
+                        className="border-b px-4 py-3.5 text-[12px] text-[var(--ttg-navy)] font-medium"
                         style={{ borderColor: "rgba(200,169,110,0.06)" }}
                       >
                         2–3 wks (exhaustive)
@@ -218,7 +197,7 @@ export default function EnterpriseSoftwareArticlePage() {
                         During sprints (ad hoc)
                       </td>
                       <td
-                        className="border-b px-4 py-3.5 text-[12px] text-[#4caf6e]"
+                        className="border-b px-4 py-3.5 text-[12px] text-[var(--ttg-navy)] font-medium"
                         style={{ borderColor: "rgba(200,169,110,0.06)" }}
                       >
                         2–3 wks (pre-code)
@@ -238,7 +217,7 @@ export default function EnterpriseSoftwareArticlePage() {
                         ~70% of project time
                       </td>
                       <td
-                        className="border-b px-4 py-3.5 text-[12px] text-[#4caf6e]"
+                        className="border-b px-4 py-3.5 text-[12px] text-[var(--ttg-navy)] font-medium"
                         style={{ borderColor: "rgba(200,169,110,0.06)" }}
                       >
                         ~50% of project time
@@ -258,7 +237,7 @@ export default function EnterpriseSoftwareArticlePage() {
                         25–35% of dev time
                       </td>
                       <td
-                        className="border-b px-4 py-3.5 text-[12px] text-[#4caf6e]"
+                        className="border-b px-4 py-3.5 text-[12px] text-[var(--ttg-navy)] font-medium"
                         style={{ borderColor: "rgba(200,169,110,0.06)" }}
                       >
                         Designed out
@@ -278,7 +257,7 @@ export default function EnterpriseSoftwareArticlePage() {
                         Compressed, stressful
                       </td>
                       <td
-                        className="border-b px-4 py-3.5 text-[12px] text-[#4caf6e]"
+                        className="border-b px-4 py-3.5 text-[12px] text-[var(--ttg-navy)] font-medium"
                         style={{ borderColor: "rgba(200,169,110,0.06)" }}
                       >
                         Planned from day one
@@ -545,132 +524,8 @@ export default function EnterpriseSoftwareArticlePage() {
               </div>
             </div>
           </article>
-
-          {/* Sidebar */}
-          <aside className="sticky top-[100px] hidden lg:block">
-            <div className="mb-12">
-              <div
-                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                In This Article
-              </div>
-              <ArticleToc items={TOC_ITEMS} headingIds={HEADING_IDS} />
-            </div>
-
-            <div className="mb-12">
-              <div
-                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                By The Numbers
-              </div>
-              <div className="flex flex-col gap-1">
-                <div className="flex flex-col gap-1 border-b py-4" style={{ borderColor: "var(--ttg-border)" }}>
-                  <span className="ttg-serif text-[28px] text-[var(--ttg-navy)]">
-                    6–8<em className="font-style-normal text-[var(--ttg-navy)]">wk</em>
-                  </span>
-                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
-                    Small project delivery
-                  </span>
-                </div>
-                <div className="flex flex-col gap-1 border-b py-4" style={{ borderColor: "var(--ttg-border)" }}>
-                  <span className="ttg-serif text-[28px] text-[var(--ttg-navy)]">
-                    Design-first
-                  </span>
-                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
-                    Rework designed out, not tested out
-                  </span>
-                </div>
-                <div className="flex flex-col gap-1 border-b py-4" style={{ borderColor: "var(--ttg-border)" }}>
-                  <span className="ttg-serif text-[28px] text-[var(--ttg-navy)]">
-                    45<em className="font-style-normal text-[var(--ttg-navy)]">%</em>
-                  </span>
-                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
-                    Industry avg overrun (Standish)
-                  </span>
-                </div>
-                <div className="flex flex-col gap-1 py-4">
-                  <span className="ttg-serif text-[22px] leading-tight text-[var(--ttg-navy)]">
-                    Verify
-                  </span>
-                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
-                    Live work listed on /work
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="mb-12">
-              <div
-                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                Published By
-              </div>
-              <div
-                className="border p-5"
-                style={{
-                  backgroundColor: "var(--ttg-bg-white)",
-                  borderColor: "var(--ttg-border)",
-                }}
-              >
-                <div className="mb-1 text-[13px] font-semibold text-[var(--ttg-navy)]">
-                  The Trust Group Engineering Team
-                </div>
-                <div className="text-[12px] leading-[1.5] text-[var(--ttg-muted)]">
-                  Builders of mission-critical systems for enterprise, defense, and technology
-                  organizations worldwide.
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div
-                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                Related Reading
-              </div>
-              <Link
-                href="/blog/defense-grade-engineering"
-                className="block border-b py-3 no-underline"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
-                  Engineering
-                </span>
-                <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">
-                  What Defense-Grade Engineering Can Teach Commercial Software Teams
-                </span>
-              </Link>
-              <Link
-                href="/services"
-                className="block border-b py-3 no-underline"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
-                  Capabilities
-                </span>
-                <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">
-                  View Full Service Capabilities
-                </span>
-              </Link>
-              <Link
-                href="/work"
-                className="block py-3 no-underline"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
-                  Portfolio
-                </span>
-                <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">
-                  Selected Work &amp; Case Studies
-                </span>
-              </Link>
-            </div>
-          </aside>
-        </div>
+        </ArticleBody>
+        <MoreFromInsights posts={MORE} />
       </div>
     </>
   );

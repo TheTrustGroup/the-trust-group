@@ -382,3 +382,6 @@
 /* Typesetting: no orphaned last words in body copy; balanced headings. */
 main p, main li, main dd { text-wrap: pretty; }
 main h1, main h2, main h3 { text-wrap: balance; }
+
+/* FAQ: native disclosure, no default marker */
+.ttg-faq summary::-webkit-details-marker { display: none; }

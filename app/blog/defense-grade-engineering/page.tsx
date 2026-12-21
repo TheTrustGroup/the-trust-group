@@ -1,23 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { generateArticle, generateBreadcrumbs } from "@/lib/seo";
-import { ArticleToc, type TocItem } from "@/components/blog";
+import { getBlogPost, getBlogPosts } from "@/lib/cms";
+import {
+  ArticleHeader,
+  ArticleBody,
+  MoreFromInsights,
+  categoryName,
+  formatArticleDate,
+} from "@/components/blog/article-shell";
 
-const TOC_ITEMS: TocItem[] = [
-  { href: "#the-gap", label: "Understanding the Gap" },
-  { href: "#three-principles", label: "Three Principles Worth Borrowing" },
-  { href: "#outcomes", label: "What Happens When You Close the Gap" },
-  { href: "#questions", label: "Questions for Your Vendor" },
-  { href: "#closing", label: "The Real Competitive Advantage" },
-];
-
-const HEADING_IDS = TOC_ITEMS.map((i) => i.href.slice(1));
 
 const ARTICLE_SLUG = "defense-grade-engineering";
 const ARTICLE_TITLE = "What Defense-Grade Engineering Can Teach Commercial Software Teams";
 const ARTICLE_DESCRIPTION =
   "The practices standard in aerospace and defense engineering (redundancy, failure-mode analysis, security-first architecture) are treated as optional in commercial software. Here's what that gap costs you, and what the alternative looks like.";
-const PUBLISHED = "2026-02-01";
+const PUBLISHED = "2026-02-12";
 const READ_TIME = "9";
 
 export const metadata: Metadata = {
@@ -39,6 +37,11 @@ export default function DefenseGradeEngineeringArticlePage() {
     authorName: "The Trust Group Engineering Team",
     url: `/blog/${ARTICLE_SLUG}`,
   });
+  const post = getBlogPost(ARTICLE_SLUG);
+  const MORE = getBlogPosts()
+    .posts.filter((p) => p.slug !== ARTICLE_SLUG)
+    .slice(0, 3)
+    .map((p) => ({ slug: p.slug, title: p.title, category: p.category }));
   const breadcrumbs = generateBreadcrumbs([
     { name: "Home", url: "/" },
     { name: "Insights", url: "/blog" },
@@ -55,77 +58,26 @@ export default function DefenseGradeEngineeringArticlePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
-      <div className="ttg-section min-h-screen bg-[var(--ttg-bg)] text-[var(--ttg-navy)]">
-        {/* Article hero */}
-        <header
-          className="relative overflow-hidden border-b px-6 pt-24 pb-0 lg:px-16 lg:pt-40"
-          style={{
-            background: "var(--ttg-bg-white)",
-            borderColor: "var(--ttg-border)",
-          }}
-        >
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage: `
-                linear-gradient(rgba(26,31,46,0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(26,31,46,0.06) 1px, transparent 1px)
-              `,
-              backgroundSize: "40px 40px",
-            }}
-          />
-          <div className="relative z-10 mx-auto max-w-[860px] pb-20">
-            <div className="mb-9 flex flex-wrap items-center gap-4">
-              <span
-                className="border px-3 py-1 ttg-mono text-[12px] uppercase tracking-[0.14em]"
-                style={{
-                  color: "var(--ttg-navy)",
-                  borderColor: "rgba(26,31,46,0.2)",
-                }}
-              >
-                Engineering Insights
-              </span>
-              <span
-                className="border px-3 py-1 ttg-mono text-[12px] uppercase tracking-[0.14em]"
-                style={{
-                  color: "rgba(255,110,110,0.8)",
-                  borderColor: "rgba(255,80,80,0.3)",
-                  backgroundColor: "rgba(255,80,80,0.08)",
-                }}
-              >
-                Defense Technology
-              </span>
-              <span className="ttg-mono text-[12px] tracking-[0.1em] text-[var(--ttg-muted)]">
-                February 2026
-              </span>
-              <span className="ttg-mono text-[12px] text-[var(--ttg-muted)]">·</span>
-              <span className="ttg-mono text-[12px] tracking-[0.1em] text-[var(--ttg-muted)]">
-                {READ_TIME} min read
-              </span>
-            </div>
-            <h1 className="ttg-serif mb-7 text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] tracking-[-0.02em]">
-              What Defense-Grade Engineering
-              <br />
-              Can Teach <em className="text-[var(--ttg-navy)]">Commercial Software Teams</em>
-            </h1>
-            <p
-              className="max-w-[680px] border-l-2 pl-6 text-[17px] leading-[1.7]"
-              style={{
-                color: "var(--ttg-muted)",
-                borderColor: "var(--ttg-navy)",
-              }}
-            >
-              The practices standard in aerospace and defense engineering (redundancy, failure-mode
-              analysis, security-first architecture) are treated as optional in commercial
-              software. Here&apos;s what that gap costs you, and what the alternative looks like.
-            </p>
-          </div>
-        </header>
+      <div className="min-h-screen" style={{ background: "var(--ttg-bg)", color: "var(--ttg-navy)" }}>
+        <ArticleHeader
+          eyebrow={categoryName(post?.category ?? "technology")}
+          title={
+            <>
+              What Defense-Grade Engineering Can Teach{" "}
+              <em>Commercial Software Teams</em>
+            </>
+          }
+          lede={ARTICLE_DESCRIPTION}
+          meta={[
+            "The Trust Group",
+            formatArticleDate(post?.publishedAt ?? PUBLISHED),
+            `${READ_TIME} min read`,
+          ]}
+        />
 
-        {/* Two-column layout: body + sidebar */}
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 items-start gap-0 px-6 py-20 lg:grid-cols-[1fr_280px] lg:gap-20 lg:px-16 lg:pb-32">
-          <article className="max-w-[680px]">
-            <div className="space-y-7 text-base leading-[1.85]" style={{ color: "var(--ttg-muted)" }}>
+        <ArticleBody>
+          <article>
+            <div className="space-y-7 text-[17px] leading-[1.8]" style={{ color: "var(--ttg-muted)" }}>
               <p>
                 In 1996, the Ariane 5 rocket exploded 37 seconds after launch. The cause was a
                 software error: a 64-bit floating point number had been incorrectly converted to a
@@ -186,15 +138,12 @@ export default function DefenseGradeEngineeringArticlePage() {
                 className="my-9 grid grid-cols-1 gap-px border md:grid-cols-2"
                 style={{ backgroundColor: "var(--ttg-border)", borderColor: "var(--ttg-border)" }}
               >
-                <div
-                  className="p-7"
-                  style={{ backgroundColor: "rgba(255,80,80,0.03)" }}
-                >
+                <div className="p-7" style={{ backgroundColor: "var(--ttg-bg-white)" }}>
                   <p
                     className="mb-4 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.12em]"
                     style={{
                       borderColor: "var(--ttg-border)",
-                      color: "rgba(255,110,110,0.8)",
+                      color: "var(--ttg-muted)",
                     }}
                   >
                     Typical Commercial Approach
@@ -212,7 +161,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                         key={i}
                         className="flex gap-2.5 text-[13px] leading-[1.5] text-[var(--ttg-muted)]"
                       >
-                        <span style={{ color: "rgba(255,110,110,0.8)" }}>✕</span>
+                        <span style={{ color: "var(--ttg-muted)" }}>✕</span>
                         {item}
                       </li>
                     ))}
@@ -220,10 +169,10 @@ export default function DefenseGradeEngineeringArticlePage() {
                 </div>
                 <div
                   className="p-7"
-                  style={{ backgroundColor: "rgba(76,175,110,0.03)" }}
+                  style={{ backgroundColor: "var(--ttg-bg-white)" }}
                 >
                   <p
-                    className="mb-4 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.12em] text-[#4caf6e]"
+                    className="mb-4 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.12em] text-[var(--ttg-navy)]"
                     style={{ borderColor: "var(--ttg-border)" }}
                   >
                     Defense-Grade Approach
@@ -241,7 +190,7 @@ export default function DefenseGradeEngineeringArticlePage() {
                         key={i}
                         className="flex gap-2.5 text-[13px] leading-[1.5] text-[var(--ttg-muted)]"
                       >
-                        <span className="text-[#4caf6e]">✓</span>
+                        <span className="text-[var(--ttg-navy)]">✓</span>
                         {item}
                       </li>
                     ))}
@@ -509,106 +458,8 @@ export default function DefenseGradeEngineeringArticlePage() {
               </div>
             </div>
           </article>
-
-          {/* Sidebar */}
-          <aside className="sticky top-[100px] hidden lg:block">
-            <div className="mb-12">
-              <div
-                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                In This Article
-              </div>
-              <ArticleToc items={TOC_ITEMS} headingIds={HEADING_IDS} />
-            </div>
-
-            <div className="mb-12">
-              <div
-                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                The Stakes
-              </div>
-              <div className="flex flex-col gap-1">
-                <div
-                  className="flex flex-col gap-1 border-b py-4"
-                  style={{ borderColor: "var(--ttg-border)" }}
-                >
-                  <span className="ttg-serif text-[28px] text-[var(--ttg-navy)]">
-                    $370<em className="font-style-normal text-[var(--ttg-navy)]">M</em>
-                  </span>
-                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
-                    Ariane 5 loss: one software error
-                  </span>
-                </div>
-                <div
-                  className="flex flex-col gap-1 border-b py-4"
-                  style={{ borderColor: "var(--ttg-border)" }}
-                >
-                  <span className="ttg-serif text-[28px] text-[var(--ttg-navy)]">
-                    Design-first
-                  </span>
-                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
-                    Rework designed out, not tested out
-                  </span>
-                </div>
-                <div className="flex flex-col gap-1 py-4">
-                  <span className="ttg-serif text-[22px] leading-tight text-[var(--ttg-navy)]">
-                    Ops-first
-                  </span>
-                  <span className="ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-muted)]">
-                    Design for operability, not launch-day heroics
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div
-                className="mb-5 border-b pb-3 ttg-mono text-[12px] uppercase tracking-[0.16em] text-[var(--ttg-muted)]"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                Related Reading
-              </div>
-              <Link
-                href="/blog/why-enterprise-software-projects-take-twice-as-long"
-                className="block border-b py-3 no-underline"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
-                  Engineering
-                </span>
-                <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">
-                  Why Enterprise Projects Take Twice as Long as They Should
-                </span>
-              </Link>
-              <Link
-                href="/services/defense-technology"
-                className="block border-b py-3 no-underline"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
-                  Capability
-                </span>
-                <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">
-                  Defense Technology &amp; Intelligence Systems
-                </span>
-              </Link>
-              <Link
-                href="/work"
-                className="block py-3 no-underline"
-                style={{ borderColor: "var(--ttg-border)" }}
-              >
-                <span className="mb-1.5 block ttg-mono text-[12px] uppercase tracking-[0.1em] text-[var(--ttg-navy)]">
-                  Portfolio
-                </span>
-                <span className="text-[13px] leading-snug text-[var(--ttg-muted)] transition-colors hover:text-[var(--ttg-navy)]">
-                  Selected Work &amp; Case Studies
-                </span>
-              </Link>
-            </div>
-          </aside>
-        </div>
+        </ArticleBody>
+        <MoreFromInsights posts={MORE} />
       </div>
     </>
   );

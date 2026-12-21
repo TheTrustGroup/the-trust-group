@@ -98,18 +98,8 @@ export default function AboutPage() {
         className="ttg-section min-h-screen"
         style={{ background: "var(--ttg-bg)" }}
       >
-        {/* Radial gradient overlay — navy tint */}
-        <div
-          className="fixed inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse 50% 60% at 80% 40%, rgba(26,31,46,0.03) 0%, transparent 60%)",
-          }}
-          aria-hidden
-        />
-
         {/* Manifesto */}
-        <section className="relative pt-[180px] pb-[120px] px-6 lg:px-16 max-w-[1100px] mx-auto">
+        <section className="relative pt-[180px] pb-[120px] px-6 lg:px-16 max-w-[1100px]">
           <p
             className="ttg-reveal text-[12px] uppercase tracking-[0.18em] mb-10 flex items-center gap-4"
             style={{
@@ -232,7 +222,7 @@ export default function AboutPage() {
         </section>
 
         {/* Principles */}
-        <section className="px-6 lg:px-16 pb-[120px] max-w-[1100px] mx-auto">
+        <section className="px-6 lg:px-16 pb-[120px] max-w-[1100px]">
           <div className="flex items-center gap-5 mb-14">
             <span
               className="text-[12px] uppercase tracking-[0.18em]"
@@ -298,7 +288,7 @@ export default function AboutPage() {
           className="border-t border-b border-[var(--ttg-border)] py-[100px] px-6 lg:px-16"
           style={{ background: "var(--ttg-bg-white)" }}
         >
-          <div className="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-16 lg:gap-20 items-start">
+          <div className="max-w-[1100px] grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-16 lg:gap-20 items-start">
             <div>
               <h2
                 className="ttg-serif text-[40px] leading-[1.1] tracking-[-0.02em] mb-4"
@@ -359,7 +349,7 @@ export default function AboutPage() {
         </section>
 
         {leadership.length > 0 && (
-          <section className="py-[120px] px-6 lg:px-16 max-w-[1100px] mx-auto">
+          <section className="py-[120px] px-6 lg:px-16 max-w-[1100px]">
             <div className="flex items-center gap-5 mb-14">
               <span
                 className="text-[12px] uppercase tracking-[0.18em]"
@@ -435,7 +425,7 @@ export default function AboutPage() {
 
         {/* Location */}
         <section
-          className={`px-6 lg:px-16 pb-[120px] max-w-[1100px] mx-auto${leadership.length > 0 ? "" : " pt-[120px]"}`}
+          className={`px-6 lg:px-16 pb-[120px] max-w-[1100px]${leadership.length > 0 ? "" : " pt-[120px]"}`}
         >
           <div className="flex items-center gap-5 mb-14">
             <span

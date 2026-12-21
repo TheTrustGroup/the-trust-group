@@ -11,7 +11,7 @@ const WorkPageClient = dynamic(
 export const metadata: Metadata = genMeta({
   title: "Our Work",
   description:
-    "Anonymous summaries of selected engagements. Client identity, screenshots, and production URLs are not published. Detail under NDA.",
+    "Engagements we do not publish by name. Client identity, screenshots, and production URLs are withheld. Detail is shared under NDA in a private briefing.",
   keywords: [
     "engagements",
     "confidential work",

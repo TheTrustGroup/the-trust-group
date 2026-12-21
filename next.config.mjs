@@ -64,6 +64,8 @@ const nextConfig = {
       { source: '/blog/getting-started-typescript-beginners-guide', destination: '/blog', permanent: true },
       { source: '/blog/what-defense-grade-engineering-principles-teach-commercial-software-teams', destination: '/blog/defense-grade-engineering', permanent: true },
       // No public job listings; the briefing form lives at /contact.
+      // Internal design reference is not part of the public site.
+      { source: '/style-guide', destination: '/', permanent: true },
       { source: '/careers', destination: '/about', permanent: true },
       { source: '/careers/:slug*', destination: '/about', permanent: true },
       { source: '/briefing', destination: '/contact', permanent: true },
