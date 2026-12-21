@@ -41,23 +41,26 @@ export function TTGFooter() {
             <span className="ttg-footer__brand-name">{company.name}</span>
           </Link>
           {company.tagline && (
-            <p className="ttg-footer__tagline">{company.tagline}</p>
+            <p className="ttg-footer__tagline ttg-footer__tagline--brand">{company.tagline}</p>
           )}
           <Link
             href="/trust-dynamics"
             prefetch
-            className="mt-8 flex max-w-[280px] items-start gap-3 no-underline"
+            className="mt-8 flex max-w-[380px] items-start gap-3 no-underline"
             aria-label="Trust Dynamics, our autonomous systems division."
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/trust-dynamics-mark-gold.svg"
-              alt=""
-              width={28}
-              height={28}
-              className="mt-[1px] h-7 w-7 shrink-0"
-            />
-            <span className="ttg-footer__tagline">
+            {/* Same 40 px column as The Trust Group mark above, so both texts start on one edge. */}
+            <span className="flex w-10 shrink-0 justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/trust-dynamics-mark-gold.svg"
+                alt=""
+                width={28}
+                height={28}
+                className="mt-[1px] h-7 w-7"
+              />
+            </span>
+            <span className="ttg-footer__tagline [text-wrap:balance]" style={{ maxWidth: "none" }}>
               Trust Dynamics, our autonomous systems division.
             </span>
           </Link>

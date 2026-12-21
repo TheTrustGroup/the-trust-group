@@ -356,6 +356,12 @@
   max-width: 260px;
 }
 
+/* The tagline sits under the name, not under the mark: 40 px mark + 12 px gap. */
+.ttg-footer__tagline--brand {
+  padding-left: 52px;
+  max-width: none;
+}
+
 .ttg-footer__col-title {
   font-size: 12px;
   font-weight: 600;
