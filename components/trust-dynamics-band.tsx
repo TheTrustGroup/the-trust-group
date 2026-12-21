@@ -94,11 +94,11 @@ export function TrustDynamicsBand({ asPage = false }: TrustDynamicsBandProps = {
               </Link>
             ) : (
               <Link
-                href="/contact"
+                href="/trust-dynamics"
                 className="inline-block text-[12px] uppercase tracking-[0.1em] no-underline"
                 style={{ fontFamily: "var(--ttg-font-sans)", color: "#c8a96e" }}
               >
-                Briefings by request <span aria-hidden>→</span>
+                Trust Dynamics <span aria-hidden>→</span>
               </Link>
             )}
             <Link

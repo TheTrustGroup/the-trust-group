@@ -17,20 +17,6 @@ export function ContactCTA() {
     >
       <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-[720px]">
-          <p
-            className="text-[12px] uppercase tracking-[0.18em] mb-6 flex items-center gap-4"
-            style={{
-              fontFamily: "var(--ttg-font-sans)",
-              color: "var(--ttg-muted)",
-            }}
-          >
-            <span>Private briefing</span>
-            <span
-              className="flex-1 h-px max-w-[120px]"
-              style={{ background: "var(--ttg-border)" }}
-              aria-hidden
-            />
-          </p>
           <h2
             id="contact-heading"
             className="ttg-serif text-[clamp(36px,4.5vw,64px)] leading-[1.02] tracking-[-0.02em]"

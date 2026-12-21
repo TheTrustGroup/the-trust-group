@@ -4,7 +4,6 @@ const TICKER_ITEMS = [
   { desc: "Architecture before\nimplementation" },
   { desc: "Client identity\nwithheld by default" },
   { desc: "Detail shared\nunder NDA only" },
-  { desc: "Private briefing\nfor references" },
 ] as const;
 
 /**

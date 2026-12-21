@@ -47,7 +47,7 @@ export function TTGFooter() {
             href="/trust-dynamics"
             prefetch
             className="mt-8 flex max-w-[280px] items-start gap-3 no-underline"
-            aria-label="Trust Dynamics, our autonomous systems division. Briefings by request."
+            aria-label="Trust Dynamics, our autonomous systems division."
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -58,8 +58,7 @@ export function TTGFooter() {
               className="mt-[1px] h-7 w-7 shrink-0"
             />
             <span className="ttg-footer__tagline">
-              Trust Dynamics, our autonomous systems division. Briefings by
-              request.
+              Trust Dynamics, our autonomous systems division.
             </span>
           </Link>
         </div>
