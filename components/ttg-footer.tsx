@@ -60,8 +60,10 @@ export function TTGFooter() {
                 className="mt-[1px] h-7 w-7"
               />
             </span>
-            <span className="ttg-footer__tagline [text-wrap:balance]" style={{ maxWidth: "none" }}>
-              Trust Dynamics, our autonomous systems division.
+            <span className="ttg-footer__tagline" style={{ maxWidth: "none" }}>
+              Trust Dynamics,
+              <br />
+              <span className="whitespace-nowrap">our autonomous systems division.</span>
             </span>
           </Link>
         </div>
