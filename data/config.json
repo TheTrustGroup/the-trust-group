@@ -18,8 +18,8 @@
     "email": "info@thetrustgroupsolutions.com",
     "phone": "+233 57 589 5601",
     "businessHours": {
-      "weekdays": "Monday - Friday: 9:00 AM - 6:00 PM GMT",
-      "weekends": "Saturday: 10:00 AM - 2:00 PM GMT",
+      "weekdays": "Monday–Friday, 9:00 AM–6:00 PM GMT",
+      "weekends": "Saturday, 10:00 AM–2:00 PM GMT",
       "closed": "Sunday: Closed"
     }
   },
@@ -45,16 +45,16 @@
     "footer": {
       "services": [
         {
+          "name": "AI Agents for Regulated Work",
+          "href": "/services/ai-solutions"
+        },
+        {
           "name": "Secure & Defense-Adjacent Systems",
           "href": "/services/defense-technology"
         },
         {
           "name": "Robotics & Edge AI",
           "href": "/services/robotics-edge-ai"
-        },
-        {
-          "name": "AI Solutions & Implementation",
-          "href": "/services/ai-solutions"
         },
         {
           "name": "Custom Software Development",

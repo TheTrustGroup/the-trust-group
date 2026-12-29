@@ -2,29 +2,29 @@ import type { ServicePageDefinition } from "./types";
 
 export const aiSolutions: ServicePageDefinition = {
   slug: "ai-solutions",
-  breadcrumbLabel: "AI Solutions",
+  breadcrumbLabel: "AI Agents",
   seo: {
-    title: "AI Solutions & Implementation",
+    title: "AI Agents for Regulated Work",
     description:
-      "Transform your business with cutting-edge AI solutions. Machine learning, NLP, computer vision, and intelligent automation from The Trust Group.",
-    keywords: ["AI", "machine learning", "NLP", "computer vision", "automation"],
+      "AI agents for regulated work that keep a record of each step: what they saw, what they decided and why.",
+    keywords: ["AI agents", "regulated industries", "audit trail", "agent identity", "AI security", "workflow automation"],
     url: "/services/ai-solutions",
   },
-  schemaServiceType: "AI Solutions & Implementation",
+  schemaServiceType: "AI Agents for Regulated Work",
   schemaDescription:
-    "Transform your business with cutting-edge AI solutions. From machine learning models to intelligent automation, we help you harness the power of artificial intelligence.",
+    "Agents that take on real steps in work where every decision may have to be explained later, and keep a record of each one: what they saw, what they decided and why.",
   hero: {
-    title: "AI Solutions & Implementation",
-    subtitle: "Artificial Intelligence Services",
+    title: "AI Agents for Regulated Work",
+    subtitle: "Capabilities",
     description:
-      "Transform your business with cutting-edge AI solutions. From machine learning models to intelligent automation, we help you harness the power of artificial intelligence.",
+      "Agents that take on real steps in work where every decision may have to be explained later, and keep a record of each one: what they saw, what they decided and why.",
     iconName: "Brain",
     visualUrl: "/images/capabilities/ai-cloud-mind.png",
     features: [
-      "Custom ML model development",
-      "AI integration & automation",
-      "Natural language processing",
-      "Computer vision solutions",
+      "Every action logged and traceable",
+      "A person approves where the stakes call for it",
+      "Each agent with its own identity and access",
+      "Runs on your own infrastructure when data can't leave",
     ],
   },
   capabilities: {
@@ -80,31 +80,26 @@ export const aiSolutions: ServicePageDefinition = {
         title: "Discovery & Strategy",
         description:
           "We begin by understanding your business goals, challenges, and data landscape. Our team conducts a comprehensive assessment to identify AI opportunities and develop a strategic roadmap.",
-        duration: "1-2 weeks",
       },
       {
         title: "Data Preparation",
         description:
           "We clean, preprocess, and prepare your data for AI model training. This includes data collection, quality assessment, feature engineering, and dataset creation.",
-        duration: "2-4 weeks",
       },
       {
         title: "Model Development",
         description:
-          "Our data scientists develop and train custom AI models using state-of-the-art algorithms. We iterate and optimize until we achieve the desired performance metrics.",
-        duration: "4-8 weeks",
+          "We develop and train custom AI models using state-of-the-art algorithms. We iterate and optimize until we achieve the desired performance metrics.",
       },
       {
         title: "Integration & Deployment",
         description:
           "We integrate the AI solution into your existing systems and deploy it to production. This includes API development, system integration, and infrastructure setup.",
-        duration: "2-4 weeks",
       },
       {
         title: "Monitoring & Optimization",
         description:
           "We continuously monitor model performance, gather feedback, and optimize the solution to ensure it delivers ongoing value and adapts to changing conditions.",
-        duration: "Ongoing",
       },
     ],
   },
@@ -129,16 +124,7 @@ export const aiSolutions: ServicePageDefinition = {
       "Kubernetes",
     ],
   },
-  pricingBand: {
-    title: "Custom Pricing for Every Project",
-    intro:
-      "Every AI project is unique. We provide custom quotes based on your specific requirements, scope, and timeline. Our pricing is transparent and includes all development, integration, and support services.",
-    columns: [
-      { title: "Discovery", description: "Free consultation and assessment" },
-      { title: "Transparent Pricing", description: "Clear quotes with no hidden fees" },
-      { title: "Flexible Terms", description: "Payment plans tailored to your needs" },
-    ],
-  },
+  hiddenSections: ["capabilities", "process", "techStack", "faqs"],
   faqs: [
     {
       question: "What types of AI solutions do you offer?",
@@ -172,7 +158,7 @@ export const aiSolutions: ServicePageDefinition = {
     },
   ],
   contact: {
-    serviceName: "AI Solutions",
-    prefillService: "AI Solutions & Implementation",
+    serviceName: "AI agents",
+    prefillService: "AI Agents for Regulated Work",
   },
 };

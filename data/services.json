@@ -34,15 +34,13 @@
   {
     "id": "ai-solutions",
     "icon": "Brain",
-    "title": "AI Solutions & Implementation",
-    "description": "We help organizations deploy AI systems that deliver measurable outcomes. Designed for reliability and built to support your business needs.",
+    "title": "AI Agents for Regulated Work",
+    "description": "Agents that take on real steps in work where every decision may have to be explained later, and keep a record of each one: what they saw, what they decided and why.",
     "features": [
-      "Machine Learning model development",
-      "AI integration & automation",
-      "Natural Language Processing",
-      "Computer Vision solutions",
-      "Predictive analytics",
-      "AI strategy & consulting"
+      "Every action logged and traceable",
+      "A person approves where the stakes call for it",
+      "Each agent with its own identity and access",
+      "Runs on your own infrastructure when data can't leave"
     ],
     "variant": "primary",
     "href": "/services/ai-solutions"

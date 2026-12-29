@@ -6,52 +6,41 @@ import { useToast } from "@/components/ui/toast";
 import { postContactJson, ContactApiError } from "@/lib/contact-api-client";
 import { isTurnstileWidgetEnabled, TurnstileWidget } from "@/components/contact/turnstile-widget";
 
-const SERVICE_OPTIONS = [
-  "Robotics & Edge AI",
-  "Secure & Defense-Adjacent Systems",
-  "AI Solutions & Implementation",
-  "Custom Enterprise Software",
-  "Mobile Application Development",
-  "Cloud Infrastructure & DevOps",
-  "Consulting & Technology Strategy",
-  "Multiple / Unsure",
-] as const;
-
-const BUDGET_PILLS = [
-  "Under $50K",
-  "$50K – $150K",
-  "$150K – $500K",
-  "$500K+",
-  "To Be Discussed",
-] as const;
-
 interface BriefingFormData {
-  firstName: string;
-  lastName: string;
+  name: string;
   workEmail: string;
-  phone: string;
   organization: string;
-  role: string;
-  serviceArea: string;
-  budget: string;
   projectOverview: string;
   requiresNda: boolean;
-  privacyAccepted: boolean;
 }
 
 const initialFormState: BriefingFormData = {
-  firstName: "",
-  lastName: "",
+  name: "",
   workEmail: "",
-  phone: "",
   organization: "",
-  role: "",
-  serviceArea: "",
-  budget: "",
   projectOverview: "",
   requiresNda: false,
-  privacyAccepted: false,
 };
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+type FieldKey = "name" | "workEmail" | "organization" | "projectOverview";
+
+function validate(d: BriefingFormData): Partial<Record<FieldKey, string>> {
+  const e: Partial<Record<FieldKey, string>> = {};
+  if (!d.name.trim()) e.name = "Please enter your name.";
+  if (!EMAIL_RE.test(d.workEmail.trim())) e.workEmail = "Please enter a valid work email.";
+  if (!d.organization.trim()) e.organization = "Please enter your organization.";
+  if (d.projectOverview.trim().length < 20)
+    e.projectOverview = "Please add a sentence or two (at least 20 characters).";
+  return e;
+}
+
+const inputClass =
+  "w-full bg-white border border-[var(--ttg-border)] text-[var(--ttg-navy)] font-sans text-base py-3.5 px-4 outline-none transition-colors focus:border-[var(--ttg-navy)] focus:ring-1 focus:ring-[var(--ttg-navy)] placeholder:text-[var(--ttg-muted-lt)] rounded-none aria-[invalid=true]:border-[#9b2c2c]";
+const labelClass =
+  "block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2";
+const errorClass = "mt-2 text-[13px] leading-[1.5] text-[#9b2c2c]";
 
 /** Stagger for the CSS-only `.ttg-reveal` entrance (see globals.css). */
 const revealAt = (seconds: number): React.CSSProperties => ({
@@ -64,21 +53,35 @@ export function PrivateBriefingContent() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [showSuccess, setShowSuccess] = React.useState(false);
   const [turnstileToken, setTurnstileToken] = React.useState<string | null>(null);
+  const [errors, setErrors] = React.useState<Partial<Record<FieldKey, string>>>({});
+  const successRef = React.useRef<HTMLHeadingElement>(null);
 
   const updateField = <K extends keyof BriefingFormData>(
     key: K,
     value: BriefingFormData[K]
   ) => {
     setFormData((prev) => ({ ...prev, [key]: value }));
+    if (key in errors) setErrors((prev) => ({ ...prev, [key]: undefined }));
   };
+
+  React.useEffect(() => {
+    if (showSuccess) successRef.current?.focus();
+  }, [showSuccess]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const found = validate(formData);
+    setErrors(found);
+    const first = (Object.keys(found) as FieldKey[])[0];
+    if (first) {
+      document.getElementById(`briefing-${first}`)?.focus();
+      return;
+    }
     if (isTurnstileWidgetEnabled() && !turnstileToken) {
       showToast({
         type: "error",
         title: "Verification required",
-        message: "Please complete the security verification before submitting.",
+        message: "Please complete the security check before sending.",
       });
       return;
     }
@@ -86,34 +89,28 @@ export function PrivateBriefingContent() {
 
     try {
       await postContactJson("/api/briefing", {
-        firstName: formData.firstName,
-        lastName: formData.lastName,
+        name: formData.name,
         workEmail: formData.workEmail,
-        phone: formData.phone,
         organization: formData.organization,
-        role: formData.role,
-        serviceArea: formData.serviceArea,
-        budget: formData.budget,
         projectOverview: formData.projectOverview,
         requiresNda: formData.requiresNda,
-        privacyAccepted: formData.privacyAccepted,
         turnstileToken: turnstileToken ?? undefined,
       });
 
-      setShowSuccess(true);
-      showToast({
-        type: "success",
-        title: "Briefing request received",
-        message: "We'll reach out within 24 hours.",
+      // GA4 recommended event. Mark "generate_lead" as a key event in GA4 Admin.
+      window.gtag?.("event", "generate_lead", {
+        form_name: "private_briefing",
+        nda_requested: formData.requiresNda ? "yes" : "no",
       });
+      setShowSuccess(true);
     } catch (error) {
       const message =
         error instanceof ContactApiError
           ? error.message
-          : "Please try again or email us directly.";
+          : "Please try again or email info@thetrustgroupsolutions.com.";
       showToast({
         type: "error",
-        title: "Something went wrong",
+        title: "Your request was not sent",
         message,
       });
     } finally {
@@ -171,6 +168,12 @@ export function PrivateBriefingContent() {
             your project. We&apos;ll discuss your requirements, constraints, and
             objectives, and tell you honestly whether we&apos;re the right fit.
           </p>
+          <a
+            href="#form-panel"
+            className="lg:hidden -mt-8 mb-14 inline-block ttg-btn-pill ttg-mono text-xs tracking-[0.1em] uppercase py-4 px-8"
+          >
+            Go to the form ↓
+          </a>
           <div className="ttg-reveal flex flex-col gap-5" style={revealAt(0.55)}>
             <p className="ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.14em] uppercase">
               What to expect
@@ -262,6 +265,7 @@ export function PrivateBriefingContent() {
         {showSuccess ? (
             <div
               key="success"
+              role="status"
               className="ttg-reveal text-center py-20 px-10 flex flex-col items-center justify-center"
             >
               <div
@@ -270,8 +274,12 @@ export function PrivateBriefingContent() {
               >
                 ✓
               </div>
-              <h2 className="ttg-serif text-3xl mb-4">
-                Briefing Request Received.
+              <h2
+                ref={successRef}
+                tabIndex={-1}
+                className="ttg-serif text-3xl mb-4 outline-none"
+              >
+                Briefing request received.
               </h2>
               <p className="text-[15px] text-[var(--ttg-muted)] leading-[1.7] max-w-[380px]">
                 We&apos;ll be in touch within 24 hours to confirm and schedule your
@@ -280,287 +288,127 @@ export function PrivateBriefingContent() {
               </p>
             </div>
           ) : (
-            <div key="form" id="form-panel" className="ttg-reveal" style={revealAt(0.3)}>
+            <div key="form" id="form-panel" className="ttg-reveal scroll-mt-24" style={revealAt(0.3)}>
               <h2 className="ttg-serif text-3xl mb-2">
                 Tell us about your project.
               </h2>
               <p className="text-[13px] text-[var(--ttg-muted)] mb-12 leading-[1.6]">
-                All enquiries are treated with strict confidentiality. Fields
-                marked{" "}
-                <span className="text-[var(--ttg-navy)]">*</span> are
-                required.
+                Four short fields. Everything you send is treated as
+                confidential.
               </p>
               <form
                 onSubmit={handleSubmit}
                 className="flex flex-col gap-0"
                 noValidate
+                aria-label="Private briefing request"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
-                  <div>
-                    <label
-                      htmlFor="briefing-first-name"
-                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
-                    >
-                      First Name <span className="text-[var(--ttg-navy)]">*</span>
-                    </label>
-                    <input
-                      id="briefing-first-name"
-                      type="text"
-                      placeholder="John"
-                      required
-                      value={formData.firstName}
-                      onChange={(e) => updateField("firstName", e.target.value)}
-                      className="w-full bg-white border border-[var(--ttg-border)] text-[var(--ttg-navy)] font-sans text-sm py-3.5 px-4 outline-none transition-colors focus:border-[var(--ttg-navy)] focus:ring-1 focus:ring-[var(--ttg-navy)] placeholder:text-[var(--ttg-muted-lt)] rounded-none"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="briefing-last-name"
-                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
-                    >
-                      Last Name <span className="text-[var(--ttg-navy)]">*</span>
-                    </label>
-                    <input
-                      id="briefing-last-name"
-                      type="text"
-                      placeholder="Smith"
-                      required
-                      value={formData.lastName}
-                      onChange={(e) => updateField("lastName", e.target.value)}
-                      className="w-full bg-white border border-[var(--ttg-border)] text-[var(--ttg-navy)] font-sans text-sm py-3.5 px-4 outline-none transition-colors focus:border-[var(--ttg-navy)] focus:ring-1 focus:ring-[var(--ttg-navy)] placeholder:text-[var(--ttg-muted-lt)] rounded-none"
-                    />
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
-                  <div>
-                    <label
-                      htmlFor="briefing-email"
-                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
-                    >
-                      Work Email <span className="text-[var(--ttg-navy)]">*</span>
-                    </label>
-                    <input
-                      id="briefing-email"
-                      type="email"
-                      placeholder="you@organization.com"
-                      required
-                      value={formData.workEmail}
-                      onChange={(e) => updateField("workEmail", e.target.value)}
-                      className="w-full bg-white border border-[var(--ttg-border)] text-[var(--ttg-navy)] font-sans text-sm py-3.5 px-4 outline-none transition-colors focus:border-[var(--ttg-navy)] focus:ring-1 focus:ring-[var(--ttg-navy)] placeholder:text-[var(--ttg-muted-lt)] rounded-none"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="briefing-phone"
-                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
-                    >
-                      Phone
-                    </label>
-                    <input
-                      id="briefing-phone"
-                      type="tel"
-                      placeholder="+1 (555) 000-0000"
-                      value={formData.phone}
-                      onChange={(e) => updateField("phone", e.target.value)}
-                      className="w-full bg-white border border-[var(--ttg-border)] text-[var(--ttg-navy)] font-sans text-sm py-3.5 px-4 outline-none transition-colors focus:border-[var(--ttg-navy)] focus:ring-1 focus:ring-[var(--ttg-navy)] placeholder:text-[var(--ttg-muted-lt)] rounded-none"
-                    />
-                  </div>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
-                  <div>
-                    <label
-                      htmlFor="briefing-org"
-                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
-                    >
-                      Organization <span className="text-[var(--ttg-navy)]">*</span>
-                    </label>
-                    <input
-                      id="briefing-org"
-                      type="text"
-                      placeholder="Company or Agency Name"
-                      required
-                      value={formData.organization}
-                      onChange={(e) => updateField("organization", e.target.value)}
-                      className="w-full bg-white border border-[var(--ttg-border)] text-[var(--ttg-navy)] font-sans text-sm py-3.5 px-4 outline-none transition-colors focus:border-[var(--ttg-navy)] focus:ring-1 focus:ring-[var(--ttg-navy)] placeholder:text-[var(--ttg-muted-lt)] rounded-none"
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="briefing-role"
-                      className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
-                    >
-                      Your Role <span className="text-[var(--ttg-navy)]">*</span>
-                    </label>
-                    <input
-                      id="briefing-role"
-                      type="text"
-                      placeholder="CTO, VP Engineering, Founder..."
-                      required
-                      value={formData.role}
-                      onChange={(e) => updateField("role", e.target.value)}
-                      className="w-full bg-white border border-[var(--ttg-border)] text-[var(--ttg-navy)] font-sans text-sm py-3.5 px-4 outline-none transition-colors focus:border-[var(--ttg-navy)] focus:ring-1 focus:ring-[var(--ttg-navy)] placeholder:text-[var(--ttg-muted-lt)] rounded-none"
-                    />
-                  </div>
-                </div>
                 <div className="mb-6">
-                  <label
-                    htmlFor="briefing-service"
-                    className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
-                  >
-                    Service Area <span className="text-[var(--ttg-navy)]">*</span>
+                  <label htmlFor="briefing-name" className={labelClass}>
+                    Name <span className="text-[var(--ttg-navy)]" aria-hidden>*</span>
                   </label>
-                  <div className="relative">
-                    <select
-                      id="briefing-service"
-                      required
-                      value={formData.serviceArea}
-                      onChange={(e) => updateField("serviceArea", e.target.value)}
-                      className="w-full bg-white border border-[var(--ttg-border)] text-[var(--ttg-muted)] font-sans text-sm py-3.5 pl-4 pr-10 outline-none transition-colors focus:border-[var(--ttg-navy)] focus:ring-1 focus:ring-[var(--ttg-navy)] rounded-none appearance-none cursor-pointer"
-                    >
-                      <option value="" disabled>
-                        Select the primary capability area
-                      </option>
-                      {SERVICE_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                    <span
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--ttg-muted)] text-xs ttg-mono pointer-events-none"
-                      aria-hidden
-                    >
-                      ↓
-                    </span>
-                  </div>
+                  <input
+                    id="briefing-name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    aria-required="true"
+                    aria-invalid={errors.name ? true : undefined}
+                    aria-describedby={errors.name ? "briefing-name-error" : undefined}
+                    value={formData.name}
+                    onChange={(e) => updateField("name", e.target.value)}
+                    className={inputClass}
+                  />
+                  {errors.name && (
+                    <p id="briefing-name-error" className={errorClass}>
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
                 <div className="mb-6">
-                  <label className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2">
-                    Estimated Project Budget
+                  <label htmlFor="briefing-workEmail" className={labelClass}>
+                    Work email <span className="text-[var(--ttg-navy)]" aria-hidden>*</span>
                   </label>
-                  <div className="flex flex-wrap gap-2">
-                    {BUDGET_PILLS.map((label) => (
-                      <button
-                        key={label}
-                        type="button"
-                        onClick={() => updateField("budget", label)}
-                        className={`ttg-mono text-[12px] tracking-[0.06em] uppercase py-2 px-4 border transition-colors rounded-none ${
-                          formData.budget === label
-                            ? "border-[var(--ttg-navy)] text-[var(--ttg-navy)] bg-[rgba(26,31,46,0.08)]"
-                            : "border-[var(--ttg-border)] text-[var(--ttg-muted)] hover:border-[var(--ttg-navy-dim)] hover:text-[var(--ttg-navy)]"
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
+                  <input
+                    id="briefing-workEmail"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    placeholder="you@organization.com"
+                    required
+                    aria-required="true"
+                    aria-invalid={errors.workEmail ? true : undefined}
+                    aria-describedby={errors.workEmail ? "briefing-workEmail-error" : undefined}
+                    value={formData.workEmail}
+                    onChange={(e) => updateField("workEmail", e.target.value)}
+                    className={inputClass}
+                  />
+                  {errors.workEmail && (
+                    <p id="briefing-workEmail-error" className={errorClass}>
+                      {errors.workEmail}
+                    </p>
+                  )}
                 </div>
                 <div className="mb-6">
-                  <label
-                    htmlFor="briefing-overview"
-                    className="block ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.12em] uppercase mb-2"
-                  >
-                    Project Overview <span className="text-[var(--ttg-navy)]">*</span>
+                  <label htmlFor="briefing-organization" className={labelClass}>
+                    Organization <span className="text-[var(--ttg-navy)]" aria-hidden>*</span>
+                  </label>
+                  <input
+                    id="briefing-organization"
+                    type="text"
+                    autoComplete="organization"
+                    required
+                    aria-required="true"
+                    aria-invalid={errors.organization ? true : undefined}
+                    aria-describedby={errors.organization ? "briefing-organization-error" : undefined}
+                    value={formData.organization}
+                    onChange={(e) => updateField("organization", e.target.value)}
+                    className={inputClass}
+                  />
+                  {errors.organization && (
+                    <p id="briefing-organization-error" className={errorClass}>
+                      {errors.organization}
+                    </p>
+                  )}
+                </div>
+                <div className="mb-6">
+                  <label htmlFor="briefing-projectOverview" className={labelClass}>
+                    What are you building? <span className="text-[var(--ttg-navy)]" aria-hidden>*</span>
                   </label>
                   <textarea
-                    id="briefing-overview"
-                    placeholder="Describe the system you need built, the problem it solves, any existing infrastructure to consider, and your target timeline. The more detail here, the more useful our first conversation will be."
+                    id="briefing-projectOverview"
+                    placeholder="The system, the problem it solves and your timeline. A few sentences is enough."
                     required
+                    aria-required="true"
+                    aria-invalid={errors.projectOverview ? true : undefined}
+                    aria-describedby={errors.projectOverview ? "briefing-projectOverview-error" : undefined}
                     rows={5}
                     value={formData.projectOverview}
                     onChange={(e) => updateField("projectOverview", e.target.value)}
-                    className="w-full bg-white border border-[var(--ttg-border)] text-[var(--ttg-navy)] font-sans text-sm py-3.5 px-4 outline-none transition-colors focus:border-[var(--ttg-navy)] focus:ring-1 focus:ring-[var(--ttg-navy)] placeholder:text-[var(--ttg-muted-lt)] rounded-none resize-y min-h-[120px] leading-[1.6]"
+                    className={`${inputClass} resize-y min-h-[120px] leading-[1.6]`}
                   />
+                  {errors.projectOverview && (
+                    <p id="briefing-projectOverview-error" className={errorClass}>
+                      {errors.projectOverview}
+                    </p>
+                  )}
                 </div>
-                <div
-                  className="flex gap-3.5 items-start mb-6 cursor-pointer"
-                  onClick={() => updateField("requiresNda", !formData.requiresNda)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      updateField("requiresNda", !formData.requiresNda);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={formData.requiresNda}
-                  aria-label="Toggle NDA requirement"
-                >
-                  <div
-                    className={`w-[18px] h-[18px] shrink-0 mt-0.5 border flex items-center justify-center text-[12px] font-bold transition-colors ${
-                      formData.requiresNda
-                        ? "bg-[var(--ttg-navy)] border-[var(--ttg-navy)] text-white"
-                        : "border-[var(--ttg-border)] bg-[var(--ttg-bg)]"
-                    }`}
-                  >
-                    {formData.requiresNda ? "✓" : ""}
-                  </div>
-                  <label
-                    htmlFor="briefing-nda"
-                    className="text-[13px] text-[var(--ttg-muted)] leading-[1.6] cursor-pointer"
-                  >
-                    <strong className="text-[var(--ttg-muted)]">
-                      This project requires NDA coverage from the outset.
-                    </strong>{" "}
-                    We will prepare a mutual NDA for execution before our first
-                    call.
-                  </label>
+                <div className="flex gap-3.5 items-start mb-6">
                   <input
                     id="briefing-nda"
                     type="checkbox"
                     checked={formData.requiresNda}
                     onChange={(e) => updateField("requiresNda", e.target.checked)}
-                    className="sr-only"
-                    aria-hidden
+                    className="mt-1 h-[18px] w-[18px] shrink-0 cursor-pointer accent-[var(--ttg-navy)]"
                   />
-                </div>
-                <div
-                  className="flex gap-3.5 items-start mb-6 cursor-pointer"
-                  onClick={() => updateField("privacyAccepted", !formData.privacyAccepted)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      updateField("privacyAccepted", !formData.privacyAccepted);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={formData.privacyAccepted}
-                  aria-label="Accept privacy policy"
-                >
-                  <div
-                    className={`w-[18px] h-[18px] shrink-0 mt-0.5 border flex items-center justify-center text-[12px] font-bold transition-colors ${
-                      formData.privacyAccepted
-                        ? "bg-[var(--ttg-navy)] border-[var(--ttg-navy)] text-white"
-                        : "border-[var(--ttg-border)] bg-[var(--ttg-bg)]"
-                    }`}
-                  >
-                    {formData.privacyAccepted ? "✓" : ""}
-                  </div>
                   <label
-                    htmlFor="briefing-privacy"
+                    htmlFor="briefing-nda"
                     className="text-[13px] text-[var(--ttg-muted)] leading-[1.6] cursor-pointer"
                   >
-                    I agree to The Trust Group&apos;s{" "}
-                    <Link
-                      href="/privacy"
-                      className="text-[var(--ttg-navy)] underline hover:no-underline"
-                    >
-                      Privacy Policy
-                    </Link>
-                    . I understand this submission is treated as confidential.
+                    <strong className="text-[var(--ttg-navy)] font-semibold">
+                      I need an NDA before we talk.
+                    </strong>{" "}
+                    We will send a mutual NDA before the first call.
                   </label>
-                  <input
-                    id="briefing-privacy"
-                    type="checkbox"
-                    required
-                    checked={formData.privacyAccepted}
-                    onChange={(e) =>
-                      updateField("privacyAccepted", e.target.checked)
-                    }
-                    className="sr-only"
-                    aria-hidden
-                  />
                 </div>
                 {isTurnstileWidgetEnabled() && (
                   <div className="mb-6">
@@ -573,12 +421,22 @@ export function PrivateBriefingContent() {
                     disabled={isSubmitting}
                     className="ttg-btn-pill ttg-mono text-xs tracking-[0.1em] uppercase py-4 px-10 cursor-pointer transition-all duration-300 disabled:opacity-60"
                   >
-                    {isSubmitting ? "Sending…" : "Submit Briefing Request →"}
+                    {isSubmitting ? "Sending…" : "Send briefing request →"}
                   </button>
-                  <p className="ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.08em] max-w-[200px] text-right sm:text-right leading-[1.5]">
-                    We respond to all submissions within 24 business hours.
+                  <p className="ttg-mono text-[12px] text-[var(--ttg-muted)] tracking-[0.08em] sm:max-w-[200px] sm:text-right leading-[1.5]">
+                    We reply within 24 hours.
                   </p>
                 </div>
+                <p className="mt-6 text-[12px] text-[var(--ttg-muted)] leading-[1.6]">
+                  We use these details only to reply to you. See our{" "}
+                  <Link
+                    href="/privacy"
+                    className="text-[var(--ttg-navy)] underline hover:no-underline"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
               </form>
             </div>
           )}

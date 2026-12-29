@@ -49,7 +49,7 @@ const principles = [
 
 const capabilities = [
   { name: "Robotics & Edge AI", tag: "Physical AI" },
-  { name: "AI Solutions & Implementation", tag: "Applied AI" },
+  { name: "AI Agents for Regulated Work", tag: "Applied AI" },
   { name: "Custom Software Development", tag: "Core" },
   { name: "Web Development", tag: "Platforms" },
   { name: "Mobile App Development", tag: "Platforms" },
@@ -224,7 +224,7 @@ export default function AboutPage() {
         {/* Principles */}
         <section className="px-6 lg:px-16 pb-[120px] max-w-[1100px]">
           <div className="flex items-center gap-5 mb-14">
-            <span
+            <h2
               className="text-[12px] uppercase tracking-[0.18em]"
               style={{
                 fontFamily: "var(--ttg-font-sans)",
@@ -232,7 +232,7 @@ export default function AboutPage() {
               }}
             >
               How We Think
-            </span>
+            </h2>
             <div
               className="flex-1 h-px max-w-[80px]"
               style={{ background: "var(--ttg-border)" }}

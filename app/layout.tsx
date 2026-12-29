@@ -27,7 +27,7 @@ const ttgCormorant = Cormorant_Garamond({
 export const metadata: Metadata = generateMetadata({
   title: "Mission-Critical Software Engineering",
   description:
-    "Secure software, AI and autonomous systems for organizations where failure is not an option. Accra, Ghana.",
+    "AI agents for regulated work, security for the systems they touch, and physical AI that extends what people can do.",
   keywords: [
     "AI solutions",
     "software development",

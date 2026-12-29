@@ -101,6 +101,8 @@ export interface ServicePageDefinition {
     ctaHref: string;
   };
   faqs: FaqItemDef[];
+  /** Sections kept in the file but not shown until their wording is approved. */
+  hiddenSections?: ("capabilities" | "process" | "techStack" | "faqs")[];
   contact: {
     serviceName: string;
     prefillService: string;

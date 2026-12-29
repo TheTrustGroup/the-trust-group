@@ -59,7 +59,6 @@ function ServiceCard({
     <Link
       href={href}
       className="ttg-cell flex flex-col p-8 md:p-10 no-underline"
-      aria-label={`${service.title}: view capability`}
     >
       <div className="mb-8 flex flex-col items-start gap-4">
         {/* Label row always takes the same height so titles line up across a row. */}

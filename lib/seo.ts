@@ -3,7 +3,7 @@ import { Metadata } from "next";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://thetrustgroupsolutions.com";
 const siteName = "The Trust Group";
 const defaultDescription =
-  "Software, AI and autonomous systems for organizations that cannot afford to fail. Engineering · Strategy · Autonomy.";
+  "AI agents for regulated work, security for the systems they touch, and physical AI that extends what people can do.";
 
 export interface SEOProps {
   title?: string;

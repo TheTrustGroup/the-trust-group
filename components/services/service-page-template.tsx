@@ -48,6 +48,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
   });
 
   const cap = service.capabilities;
+  const hidden = new Set(service.hiddenSections ?? []);
 
   return (
     <>
@@ -95,30 +96,32 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         </CapabilitySection>
       )}
 
-      <CapabilitySection title={cap.title} intro={cap.intro}>
-        <div className="ttg-cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {cap.items.map((item) => (
-            <div key={item.title} className="ttg-cell flex flex-col p-8 md:p-10">
-              <h3
-                className="ttg-serif mb-3 text-[24px] leading-[1.15]"
-                style={{ color: "var(--ttg-navy)" }}
-              >
-                {item.title}
-              </h3>
-              {item.description.trim() ? (
-                <p className="ttg-body mb-6">{item.description}</p>
-              ) : null}
-              <ul className="mt-auto list-none space-y-2 border-t border-[var(--ttg-border)] p-0 pt-5">
-                {item.features.map((feature) => (
-                  <li key={feature} className="ttg-body text-[13px]">
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </CapabilitySection>
+      {!hidden.has("capabilities") && (
+        <CapabilitySection title={cap.title} intro={cap.intro}>
+          <div className="ttg-cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            {cap.items.map((item) => (
+              <div key={item.title} className="ttg-cell flex flex-col p-8 md:p-10">
+                <h3
+                  className="ttg-serif mb-3 text-[24px] leading-[1.15]"
+                  style={{ color: "var(--ttg-navy)" }}
+                >
+                  {item.title}
+                </h3>
+                {item.description.trim() ? (
+                  <p className="ttg-body mb-6">{item.description}</p>
+                ) : null}
+                <ul className="mt-auto list-none space-y-2 border-t border-[var(--ttg-border)] p-0 pt-5">
+                  {item.features.map((feature) => (
+                    <li key={feature} className="ttg-body text-[13px]">
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </CapabilitySection>
+      )}
 
       {service.compliance && (
         <CapabilitySection
@@ -143,13 +146,15 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         </CapabilitySection>
       )}
 
-      <ProcessTimeline
-        steps={service.process.steps}
-        title={service.process.title}
-        description={service.process.description}
-      />
+      {!hidden.has("process") && (
+        <ProcessTimeline
+          steps={service.process.steps}
+          title={service.process.title}
+          description={service.process.description}
+        />
+      )}
 
-      {service.techStack && (
+      {service.techStack && !hidden.has("techStack") && (
         <CapabilitySection
           title={service.techStack.title}
           intro={service.techStack.intro}
@@ -258,7 +263,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         </section>
       )}
 
-      <ServiceFAQ faqs={service.faqs} />
+      {!hidden.has("faqs") && <ServiceFAQ faqs={service.faqs} />}
 
       <ServiceContactForm
         serviceName={service.contact.serviceName}

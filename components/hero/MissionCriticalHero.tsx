@@ -89,8 +89,8 @@ export function MissionCriticalHero() {
             animationDelay: "0.15s",
           }}
         >
-          Software, AI and autonomous systems for organizations where
-          failure is not an option.
+          AI agents for regulated work, security for the systems they touch,
+          and physical&nbsp;AI that extends what people can do.
         </p>
 
         <div

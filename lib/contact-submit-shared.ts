@@ -2,7 +2,7 @@
 export const CONTACT_SERVICE_OPTIONS = [
   "Secure & Defense-Adjacent Systems",
   "Robotics & Edge AI",
-  "AI Solutions & Implementation",
+  "AI Agents for Regulated Work",
   "Custom Software Development",
   "Mobile App Development",
   "Web Development",
@@ -13,7 +13,7 @@ export const CONTACT_SERVICE_OPTIONS = [
 
 /** Premium multi-step form stores service slugs; map to labels for email templates. */
 export const PREMIUM_SERVICE_SLUG_TO_LABEL: Record<string, string> = {
-  "ai-solutions": "AI Solutions & Implementation",
+  "ai-solutions": "AI Agents for Regulated Work",
   "custom-software": "Custom Software Development",
   "mobile-apps": "Mobile App Development",
   "web-development": "Web Development",

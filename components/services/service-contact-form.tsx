@@ -1,17 +1,17 @@
-"use client";
-
-import { ContactForm } from "@/components/contact/contact-form";
+import Link from "next/link";
 import { TTGSectionHeading } from "@/components/ttg/section-heading";
 
 interface ServiceContactFormProps {
-  serviceName: string;
+  /** Kept for the template's call; the closing band no longer varies by service. */
+  serviceName?: string;
   prefillService?: string;
 }
 
-export function ServiceContactForm({
-  serviceName,
-  prefillService,
-}: ServiceContactFormProps) {
+/**
+ * Closing band on every service page. One path to a conversation: the short
+ * private briefing form at /contact, instead of a second, longer form here.
+ */
+export function ServiceContactForm(_props: ServiceContactFormProps) {
   return (
     <section
       className="ttg-section border-t border-[var(--ttg-border)] px-6 py-20 md:py-[100px] lg:px-16"
@@ -19,14 +19,14 @@ export function ServiceContactForm({
     >
       <TTGSectionHeading
         title="Start a conversation"
-        description={`Discuss how ${serviceName} can support your requirements. Confidential, no obligation.`}
+        description="Share your requirements and we'll respond within 24 hours. Confidential, no obligation, NDA available from the first conversation."
+        className="!mb-0"
+        aside={
+          <Link href="/contact" className="ttg-btn-pill whitespace-nowrap">
+            Request a Private Briefing
+          </Link>
+        }
       />
-      {prefillService && (
-        <p className="ttg-label mb-8">Prefill: {prefillService}</p>
-      )}
-      <div className="mx-auto max-w-[640px] border border-[var(--ttg-border)] bg-[var(--ttg-bg-white)] p-6 md:p-10">
-        <ContactForm defaultService={prefillService ?? serviceName} />
-      </div>
     </section>
   );
 }

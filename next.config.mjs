@@ -188,7 +188,7 @@ const nextConfig = {
       "font-src 'self' data:",
       "style-src 'self' 'unsafe-inline'",
       `script-src ${scriptSrc}`,
-      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://api.emailjs.com https://challenges.cloudflare.com",
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://api.emailjs.com https://challenges.cloudflare.com",
       "frame-src 'self' https://challenges.cloudflare.com",
       "upgrade-insecure-requests",
     ].join("; ");

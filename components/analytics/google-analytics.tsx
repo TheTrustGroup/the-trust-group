@@ -1,8 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, Suspense } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
 declare global {
   interface Window {
@@ -20,22 +19,10 @@ interface GoogleAnalyticsProps {
 }
 
 function GoogleAnalyticsInner({ gaId }: GoogleAnalyticsProps) {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  useEffect(() => {
-    if (!gaId || typeof window === "undefined") return;
-
-    const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : "");
-
-    // Track page view
-    if (window.gtag) {
-      window.gtag("config", gaId, {
-        page_path: url,
-      });
-    }
-  }, [pathname, searchParams, gaId]);
-
+  // One config call sends the first page view (with the full URL, so UTM tags are kept).
+  // Later client-side navigations are counted by GA4 enhanced measurement
+  // ("Page changes based on browser history events", on by default).
+  // A second manual config here would count every first visit twice.
   if (!gaId) {
     return null;
   }
@@ -54,9 +41,7 @@ function GoogleAnalyticsInner({ gaId }: GoogleAnalyticsProps) {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', '${gaId}', {
-              page_path: window.location.pathname,
-            });
+            gtag('config', '${gaId}');
           `,
         }}
       />

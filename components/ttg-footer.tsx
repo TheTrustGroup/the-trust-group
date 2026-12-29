@@ -69,7 +69,7 @@ export function TTGFooter() {
         </div>
 
         <div className="ttg-footer__col">
-          <h4 className="ttg-footer__col-title">Quick Links</h4>
+          <h2 className="ttg-footer__col-title">Quick Links</h2>
           <ul>
             {QUICK_LINKS.map(({ label, href }) => (
               <li key={href}>
@@ -80,7 +80,7 @@ export function TTGFooter() {
         </div>
 
         <div className="ttg-footer__col">
-          <h4 className="ttg-footer__col-title">Services</h4>
+          <h2 className="ttg-footer__col-title">Services</h2>
           <ul>
             {services.map((item) => (
               <li key={item.href}>
@@ -91,7 +91,7 @@ export function TTGFooter() {
         </div>
 
         <div className="ttg-footer__col">
-          <h4 className="ttg-footer__col-title">Contact</h4>
+          <h2 className="ttg-footer__col-title">Contact</h2>
           <div className="ttg-footer__contact-item">
             <span className="ttg-footer__contact-icon">
               <Mail width={14} height={14} strokeWidth={1.8} aria-hidden />

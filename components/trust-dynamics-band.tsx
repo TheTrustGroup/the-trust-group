@@ -26,6 +26,7 @@ interface TrustDynamicsBandProps {
 
 export function TrustDynamicsBand({ asPage = false }: TrustDynamicsBandProps = {}) {
   const Heading = asPage ? "h1" : "h2";
+  const SubHeading = asPage ? "h2" : "h3";
   const lockupHref = asPage ? undefined : "/trust-dynamics";
   return (
     <section
@@ -83,9 +84,9 @@ export function TrustDynamicsBand({ asPage = false }: TrustDynamicsBandProps = {
             className="mt-10 max-w-[440px] text-[15px] leading-[1.8]"
             style={{ fontFamily: "var(--ttg-font-sans)", color: "rgba(255,255,255,0.72)" }}
           >
-            Our autonomous systems division. Robotics, drones and edge AI for work
-            that is too remote, too large or too risky to do by hand, designed
-            for the conditions they will actually face.
+            Our autonomous systems division. Physical AI that extends what people
+            can do: drones, ground robots and edge AI for work that is too remote,
+            too large or too risky to do by hand.
           </p>
           <div className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-10">
             {asPage ? (
@@ -130,12 +131,12 @@ export function TrustDynamicsBand({ asPage = false }: TrustDynamicsBandProps = {
               >
                 {d.index}
               </span>
-              <h3
+              <SubHeading
                 className="ttg-serif mt-6 text-[34px] leading-[1.05]"
                 style={{ color: "#ffffff" }}
               >
                 {d.title}
-              </h3>
+              </SubHeading>
               <p
                 className="mt-5 text-[14px] leading-[1.75]"
                 style={{ fontFamily: "var(--ttg-font-sans)", color: "rgba(255,255,255,0.66)" }}

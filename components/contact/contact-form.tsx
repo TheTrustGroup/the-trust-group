@@ -13,7 +13,7 @@ import { isTurnstileWidgetEnabled, TurnstileWidget } from "./turnstile-widget";
 const services = [
   "Secure & Defense-Adjacent Systems",
   "Robotics & Edge AI",
-  "AI Solutions & Implementation",
+  "AI Agents for Regulated Work",
   "Custom Software Development",
   "Mobile App Development",
   "Web Development",
@@ -382,7 +382,6 @@ export function ContactForm({ defaultService = "" }: ContactFormProps) {
         size="lg"
         className="w-full min-h-[48px] touch-manipulation group"
         disabled={isSubmitting}
-        aria-label={isSubmitting ? "Sending message" : "Submit contact form"}
       >
         {isSubmitting ? (
           <>
